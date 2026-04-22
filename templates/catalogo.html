@@ -1,0 +1,60 @@
+﻿{% extends "base.html" %}
+{% block title %}Catalogo Push | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Entrega rapida</p>
+      <h1>Las playeras favoritas que ya estan listas para salir</h1>
+      <p class="lead compact">Modelos comodos, versatiles y con disenos que se venden rapido porque quedan bien con todo.</p>
+    </div>
+  </div>
+  <div class="catalog-tools" data-catalog-tools>
+    <input data-catalog-search placeholder="Buscar playera">
+    <select data-catalog-strategy>
+      <option value="">Todas</option>
+      <option value="push">Envio inmediato</option>
+    </select>
+    <select data-catalog-price>
+      <option value="">Todos los precios</option>
+      <option value="350">Hasta $350</option>
+      <option value="400">Hasta $400</option>
+      <option value="500">Hasta $500</option>
+    </select>
+  </div>
+  <div class="cards-grid" data-catalog-grid>
+    {% for product in products %}
+    <article class="product-card" data-product-card data-name="{{ product.name|lower }}" data-category="{{ product.category|lower }}" data-strategy="{{ product.strategy }}" data-price="{{ product.price }}">
+      <img src="{{ product.image }}" alt="{{ product.name }}">
+      <div class="card-body">
+        <div class="card-top">
+          <span class="badge push">Envio inmediato</span>
+          <span class="stock-label">{{ "Stock bajo" if product.stock <= product.safety_stock else "Disponible " ~ product.stock }}</span>
+        </div>
+        {% if product.sold_count >= 40 %}
+        <span class="badge neutral">Top ventas</span>
+        {% endif %}
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <div class="product-meta">
+          <strong>{{ product.price_label }}</strong>
+          <span>Lead time {{ product.lead_time_days }} dia(s)</span>
+        </div>
+        <label class="field-label">Talla</label>
+        <select data-size-select>
+          {% for size in product.sizes %}
+          <option value="{{ size }}">{{ size }}</option>
+          {% endfor %}
+        </select>
+        <div class="button-row">
+          <button class="button primary" data-add-cart data-product-id="{{ product.id }}" data-product-name="{{ product.name }}" data-product-price="{{ product.price }}">Agregar</button>
+          <button class="button ghost" data-buy-now data-product-id="{{ product.id }}" data-product-name="{{ product.name }}" data-product-price="{{ product.price }}">Comprar ahora</button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="empty-state" data-catalog-empty hidden>No encontramos playeras con esos filtros.</div>
+</main>
+{% endblock %}
+

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesion | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <section class="auth-shell">
+    <div class="auth-branding">
+      <p class="eyebrow">Acceso seguro</p>
+      <h1>Inicia sesion con una experiencia mas completa</h1>
+      <div class="auth-feature-list">
+        <div class="metric-tile">
+          <strong>24/7</strong>
+          <span>Activo las 24 horas del dia, 7 dias a la semana.</span>
+        </div>
+        <div class="metric-tile">
+          <strong>5</strong>
+          <span>Intentos maximos antes de activar el bloqueo temporal de seguridad.</span>
+        </div>
+        <div class="metric-tile">
+          <strong>Registro rápido</strong>
+          <span>Puede crear una cuenta en minutos con cuenta de google.</span>
+        </div>
+      </div>
+
+      <div class="auth-benefits">
+      </div>
+    </div>
+
+    <section class="auth-card auth-card-compact">
+      <form method="post" class="auth-form stack">
+        <label class="field-group">
+          <span class="field-hint">Correo o celular</span>
+          <input name="email" type="text" placeholder="Correo electronico o numero de celular" required>
+        </label>
+        <label class="field-group">
+          <span class="field-hint">Contrasena</span>
+          <input name="password" type="password" placeholder="Contrasena" required>
+        </label>
+        <button class="button primary auth-submit" type="submit">Iniciar sesion</button>
+      </form>
+
+      <div class="auth-links auth-links-column">
+        <a href="{{ url_for('recover_password') }}" class="auth-small-link">Olvidaste tu contrasena?</a>
+      </div>
+
+      {% if auth_error %}
+      <p class="status-message auth-alert">{{ auth_error }}</p>
+      {% endif %}
+      {% if auth_info %}
+      <p class="status-message auth-info">{{ auth_info }}</p>
+      {% endif %}
+
+      <div class="auth-divider-label"><span>o continua con</span></div>
+
+      <a href="{{ url_for('google_auth') }}" class="button auth-google">
+        <span class="google-mark">G</span>
+        <span>Continuar con Google</span>
+      </a>
+
+      <div class="auth-links">
+        <a href="{{ url_for('register') }}" class="auth-small-link">No tienes cuenta? Registrate aqui</a>
+      </div>
+
+      <div class="auth-divider"></div>
+
+      <a href="{{ url_for('register') }}" class="button ghost auth-secondary">Crear cuenta nueva</a>
+
+      <div class="mini-note auth-note">
+      </div>
+    </section>
+  </section>
+</main>
+{% endblock %}

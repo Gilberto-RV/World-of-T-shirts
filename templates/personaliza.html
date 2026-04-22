@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Playeras Personalizadas | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Solo bajo pedido</p>
+      <h1>Disena tu playera y revisa un precio estimado antes de comprar.</h1>
+      <p class="lead compact">Carga una imagen, elige donde colocarla y cambia tipo de playera, tela, talla y cantidad. La vista previa es una guia visual para que el pedido llegue claro al equipo de produccion.</p>
+    </div>
+  </div>
+
+  <section class="customizer-grid section-gap" id="customizer-app">
+    <div class="mockup-stage">
+      <div class="mockup-toolbar">
+        <span class="badge pull">Solo bajo pedido</span>
+        <span id="custom-estimate" class="price-chip">$0 MXN</span>
+      </div>
+      <div class="shirt-mockup" id="shirt-mockup" data-shirt="clasica" data-placement="centro">
+        <img class="base-shirt-preview" id="base-shirt-preview" alt="Base seleccionada">
+        <div class="shirt-sleeve left"></div>
+        <div class="shirt-sleeve right"></div>
+        <div class="shirt-body">
+          <div class="shirt-collar"></div>
+          <div class="print-zone" id="print-zone">
+            <img id="custom-image-preview" alt="Vista previa de la imagen personalizada">
+            <span>Tu imagen</span>
+          </div>
+        </div>
+      </div>
+      <div class="print-controls">
+        <label>
+          Tamano
+          <input name="print_scale" type="range" min="55" max="145" value="100" form="customizer-form">
+        </label>
+        <div class="nudge-grid" aria-label="Mover impresion">
+          <button class="button tiny" type="button" data-nudge-print="up">Arriba</button>
+          <button class="button tiny" type="button" data-nudge-print="left">Izquierda</button>
+          <button class="button tiny" type="button" data-nudge-print="right">Derecha</button>
+          <button class="button tiny" type="button" data-nudge-print="down">Abajo</button>
+          <button class="button tiny" type="button" data-reset-print>Ajustar</button>
+        </div>
+      </div>
+      <p class="mini-note">La posicion puede variar ligeramente en produccion. El pedido guarda tipo de playera, tela, talla, zona y notas.</p>
+    </div>
+
+    <form class="form-card customizer-form" id="customizer-form" data-base-sku="" data-base-name="" data-base-price="0">
+      <h2>Configura tu pedido</h2>
+      <p id="custom-base-summary" class="mini-note">Selecciona una base de abajo o configura tu playera desde cero.</p>
+      <label class="field-group">
+        <span class="field-hint">Nombre del diseno</span>
+        <input name="design_title" placeholder="Ej. Logo del equipo" required>
+      </label>
+      <label class="field-group">
+        <span class="field-hint">Imagen para imprimir</span>
+        <input name="design_image" type="file" accept="image/*">
+      </label>
+      <div class="form-grid">
+        <label class="field-group">
+          <span class="field-hint">Tipo de playera</span>
+          <select name="shirt_type">
+            <option value="clasica">Clasica</option>
+            <option value="oversize">Oversize</option>
+            <option value="deportiva">Deportiva</option>
+          </select>
+        </label>
+        <label class="field-group">
+          <span class="field-hint">Tela</span>
+          <select name="fabric">
+            <option value="algodon">Algodon</option>
+            <option value="mixta">Mixta</option>
+            <option value="poliester">Poliester</option>
+          </select>
+        </label>
+        <label class="field-group">
+          <span class="field-hint">Zona de impresion</span>
+          <select name="placement">
+            <option value="pecho">Pecho</option>
+            <option value="centro" selected>Centro</option>
+            <option value="espalda">Espalda</option>
+          </select>
+        </label>
+        <label class="field-group">
+          <span class="field-hint">Talla</span>
+          <select name="size">
+            <option value="CH">CH</option>
+            <option value="M" selected>M</option>
+            <option value="G">G</option>
+            <option value="XG">XG</option>
+          </select>
+        </label>
+        <label class="field-group">
+          <span class="field-hint">Color</span>
+          <select name="color">
+            <option value="Blanca">Blanca</option>
+            <option value="Negra">Negra</option>
+            <option value="Verde">Verde</option>
+            <option value="Roja">Roja</option>
+          </select>
+        </label>
+        <label class="field-group">
+          <span class="field-hint">Cantidad</span>
+          <input name="quantity" type="number" min="1" value="1" required>
+        </label>
+      </div>
+      <label class="field-group">
+        <span class="field-hint">Notas de produccion</span>
+        <textarea name="notes" rows="3" placeholder="Tamaño aproximado, acabado, referencias o instrucciones especiales"></textarea>
+      </label>
+      <button class="button primary full-width" type="submit">Agregar personalizada al carrito</button>
+      <div id="custom-price-breakdown" class="price-breakdown"></div>
+      <p id="customizer-message" class="status-message"></p>
+    </form>
+  </section>
+
+  <section class="section-gap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Bases disponibles</p>
+        <h2>Tambien puedes partir de una base del catalogo</h2>
+      </div>
+    </div>
+    <div class="catalog-tools" data-catalog-tools>
+      <input data-catalog-search placeholder="Buscar base">
+      <select data-catalog-strategy>
+        <option value="">Todas</option>
+        <option value="pull">Solo bajo pedido</option>
+      </select>
+      <select data-catalog-price>
+        <option value="">Todos los precios</option>
+        <option value="400">Hasta $400</option>
+        <option value="500">Hasta $500</option>
+      </select>
+    </div>
+    <div class="cards-grid" data-catalog-grid>
+      {% for product in products %}
+      <article class="product-card" data-product-card data-name="{{ product.name|lower }}" data-category="{{ product.category|lower }}" data-strategy="{{ product.strategy }}" data-price="{{ product.price }}">
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+        <div class="card-body">
+          <div class="card-top">
+            <span class="badge pull">Solo bajo pedido</span>
+            <span class="stock-label">{{ product.lead_time_days }} dia(s)</span>
+          </div>
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div class="product-meta">
+            <strong>{{ product.price_label }}</strong>
+            <span>{{ product.tagline }}</span>
+          </div>
+          <label class="field-label">Talla base</label>
+          <select data-size-select>
+            {% for size in product.sizes %}
+            <option value="{{ size }}">{{ size }}</option>
+            {% endfor %}
+          </select>
+      <div class="button-row">
+            <button class="button primary" type="button" data-select-custom-base data-product-sku="{{ product.sku }}" data-product-name="{{ product.name }}" data-product-price="{{ product.price }}" data-product-image="{{ product.image }}">Usar como base</button>
+            <a class="button ghost" href="#customizer-app">Subir imagen</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="empty-state" data-catalog-empty hidden>No encontramos bases con esos filtros.</div>
+  </section>
+</main>
+{% endblock %}

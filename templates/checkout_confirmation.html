@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Pedido creado | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Pedido guardado</p>
+      <h1>Tu pedido quedo registrado.</h1>
+      <p class="lead compact">MongoDB ya tiene la orden y Odoo queda como sincronizacion ERP del pedido.</p>
+    </div>
+  </div>
+
+  <section class="checkout-grid">
+    <article class="form-card order-confirmation">
+      <div class="success-mark">OK</div>
+      <p class="eyebrow">Folio</p>
+      <h2>{{ order.order_number }}</h2>
+      <p>Estado actual: <strong>{{ order.status }}</strong></p>
+      <p>Total: <strong>{{ order.totals.grand_total|mxn }}</strong></p>
+      <p>Entrega estimada: <strong>{{ order.ship_eta }}</strong></p>
+      <div class="button-row">
+        <a class="button primary" href="{{ url_for('seguimiento') }}?folio={{ order.order_number }}">Ver seguimiento</a>
+        <a class="button ghost" href="{{ url_for('catalogo_completo') }}">Comprar otra vez</a>
+      </div>
+    </article>
+
+    <aside class="summary-card">
+      <h2>Estado ERP</h2>
+      {% if order.odoo_sync_status == "synced" %}
+      <p class="status-message auth-info">
+        Sincronizado con Odoo{% if order.odoo_sale_order_name %}: {{ order.odoo_sale_order_name }}{% elif order.odoo_sale_order_id %}: #{{ order.odoo_sale_order_id }}{% endif %}.
+      </p>
+      {% elif order.odoo_sync_status == "failed" %}
+      <p class="status-message auth-alert">El pedido esta guardado, pero Odoo devolvio un error: {{ order.odoo_sync_error }}</p>
+      {% elif order.odoo_sync_status == "skipped" %}
+      <p class="status-message auth-alert">El pedido esta guardado. Odoo no recibio la orden: {{ order.odoo_sync_error }}</p>
+      {% else %}
+      <p class="status-message auth-info">El pedido esta guardado. La sincronizacion con Odoo sigue en segundo plano.</p>
+      {% endif %}
+      <p class="mini-note">MongoDB conserva la compra de la tienda. Odoo se usa para operaciones ERP y puede reintentarse desde admin si falla.</p>
+    </aside>
+  </section>
+
+  <section class="form-card section-gap">
+    <h2>Resumen</h2>
+    <div class="stack compact">
+      {% for item in order["items"] %}
+      <div class="order-line">
+        <div>
+          <strong>{{ item.name }}</strong>
+          <div>{{ item.strategy }} - talla {{ item.size }} - x{{ item.quantity }}</div>
+          {% if item.notes %}<div class="mini-note">{{ item.notes }}</div>{% endif %}
+        </div>
+        <span>{{ item.subtotal|mxn }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Acceso con Google | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <section class="auth-shell">
+    <div class="auth-branding">
+      <p class="eyebrow">OAuth Demo</p>
+      <h1>Inicio de sesion con Google en modo demostrativo</h1>
+      <p class="lead compact">Esta pantalla representa como se integraria un flujo de autenticacion federada con Google. Para la presentacion, el sistema puede crear o reutilizar un cliente demo verificado.</p>
+
+      <div class="auth-feature-list">
+        <div class="metric-tile">
+          <strong>OAuth 2.0</strong>
+          <span>Conceptualmente, el usuario seria redirigido a Google para consentir acceso seguro.</span>
+        </div>
+        <div class="metric-tile">
+          <strong>SSO</strong>
+          <span>Se centraliza la identidad y se reduce la friccion de crear nuevas credenciales locales.</span>
+        </div>
+        <div class="metric-tile">
+          <strong>Verified</strong>
+          <span>El correo validado por Google puede aprovecharse en CRM, pedidos y trazabilidad.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="auth-card">
+      <div class="section-head">
+        <p class="eyebrow">Flujo teorico implementado</p>
+        <h2>Como se mostraria en el proyecto</h2>
+      </div>
+
+      <div class="benefit-list">
+        <div class="benefit-item">El usuario elige continuar con Google desde la pantalla de login.</div>
+        <div class="benefit-item">La aplicacion redirige al proveedor externo y recibe un perfil validado.</div>
+        <div class="benefit-item">Se crea o reutiliza la cuenta local con proveedor `google_demo`.</div>
+        <div class="benefit-item">La sesion queda activa y el cliente entra al flujo normal de compra.</div>
+      </div>
+
+      <div class="auth-policy">
+        <p>Para esta demostracion, el boton siguiente simula el callback exitoso de Google y autentica un usuario demo dentro del sistema.</p>
+      </div>
+
+      <div class="stack">
+        <a href="{{ url_for('google_auth', demo=1) }}" class="button auth-google auth-submit">
+          <span class="google-mark">G</span>
+          <span>Probar acceso con Google Demo</span>
+        </a>
+        <a href="{{ url_for('login') }}" class="button ghost auth-secondary">Volver al login</a>
+      </div>
+    </section>
+  </section>
+</main>
+{% endblock %}

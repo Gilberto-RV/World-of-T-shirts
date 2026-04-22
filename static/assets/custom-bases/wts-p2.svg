@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f7f7f5"/>
+  <ellipse cx="400" cy="524" rx="250" ry="24" fill="#d8d8d2"/>
+  <path d="M235 135 110 205 165 310 245 272 245 510 555 510 555 272 635 310 690 205 565 135 490 110 310 110z" fill="#fefefe" stroke="#d8ddd9" stroke-width="6"/>
+  <path d="M330 112c12 42 128 42 140 0" fill="none" stroke="#cfd5d1" stroke-width="12" stroke-linecap="round"/>
+  <path d="M316 118c22 36 146 36 168 0" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M400 212 514 274v112L400 448 286 386V274z" fill="#111516"/>
+  <path d="M400 252 474 292v72l-74 42-74-42v-72z" fill="#f4c430"/>
+  <text x="400" y="350" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="52" fill="#111516">EQ</text>
+  <text x="400" y="482" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="30" fill="#111516">EQUIPO BASE</text>
+</svg>

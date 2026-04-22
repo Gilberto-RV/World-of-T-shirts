@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f7f7f5"/>
+  <ellipse cx="400" cy="524" rx="250" ry="24" fill="#d8d8d2"/>
+  <path d="M235 135 110 205 165 310 245 272 245 510 555 510 555 272 635 310 690 205 565 135 490 110 310 110z" fill="#f7dbe8" stroke="#d4bcc8" stroke-width="6"/>
+  <path d="M330 112c12 42 128 42 140 0" fill="none" stroke="#c8aebc" stroke-width="12" stroke-linecap="round"/>
+  <path d="M316 118c22 36 146 36 168 0" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M210 330c92 30 286 33 382 0" fill="none" stroke="#ead1dd" stroke-width="4" opacity=".55"/>
+  <path d="M285 250 348 198 414 246 486 194 518 264 596 278 528 326 548 404 466 374 402 428 350 368 266 390 298 318 236 276z" fill="#ffffff" opacity=".9"/>
+  <path d="M292 270 360 212 418 268 492 216 500 292 575 288 510 336 532 398 456 364 402 416 360 352 292 374 318 318z" fill="#111516"/>
+  <circle cx="390" cy="300" r="62" fill="#f0a7c7"/>
+  <path d="M335 284c42-54 106-45 126 0 4-34-18-72-70-76-48-4-82 30-92 70z" fill="#151515"/>
+  <path d="M350 302c26 18 58 18 86 0" fill="none" stroke="#111516" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="368" cy="294" r="8" fill="#111516"/><circle cx="418" cy="294" r="8" fill="#111516"/>
+  <rect x="282" y="414" width="236" height="52" rx="8" fill="#f4c430"/>
+  <text x="400" y="450" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="34" fill="#111516">ANIME BASE</text>
+</svg>

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Envio | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Paso 1 de 3</p>
+      <h1>Confirma la direccion de envio.</h1>
+      <p class="lead compact">Si ya compraste antes, usamos tus datos guardados y solo los modificas cuando sea necesario.</p>
+    </div>
+  </div>
+
+  <div class="checkout-grid">
+    <section class="form-card">
+      {% if edit_mode %}
+      <form method="post" class="stack">
+        <div class="form-block">
+          <h2>Datos de envio</h2>
+          <div class="form-grid">
+            <input name="name" placeholder="Nombre completo" value="{{ profile.name or '' }}" required>
+            <input name="phone" placeholder="Telefono" value="{{ profile.phone or '' }}" required>
+            <input name="city" placeholder="Ciudad" value="{{ profile.city or '' }}" required>
+            <input name="state" placeholder="Estado" value="{{ profile.state or '' }}" required>
+            <input name="zip_code" placeholder="Codigo postal" value="{{ profile.zip_code or '' }}" required>
+            <input class="full" name="address" placeholder="Direccion completa" value="{{ profile.address or '' }}" required>
+          </div>
+        </div>
+        {% if shipping_error %}
+        <p class="status-message auth-alert">{{ shipping_error }}</p>
+        {% endif %}
+        <button class="button primary full-width" type="submit">Usar esta direccion</button>
+      </form>
+      {% else %}
+      <div class="stack">
+        <h2>Enviar a</h2>
+        <div class="order-line">
+          <div>
+            <strong>{{ profile.name }}</strong>
+            <div>{{ profile.address }}</div>
+            <div>{{ profile.city }}, {{ profile.state }}, CP {{ profile.zip_code }}</div>
+            <div>{{ profile.phone }}</div>
+          </div>
+        </div>
+        <div class="button-row">
+          <a class="button primary" href="{{ url_for('checkout_pago') }}">Continuar a pago</a>
+          <a class="button ghost" href="{{ url_for('checkout_envio', edit=1) }}">Modificar direccion</a>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+
+    <aside class="summary-card">
+      <h2>Orden del checkout</h2>
+      <div class="stack compact">
+        <div class="order-line"><strong>1. Envio</strong><span>Actual</span></div>
+        <div class="order-line"><strong>2. Pago</strong><span>Siguiente</span></div>
+        <div class="order-line"><strong>3. Revisar</strong><span>Final</span></div>
+      </div>
+    </aside>
+  </div>
+</main>
+{% endblock %}

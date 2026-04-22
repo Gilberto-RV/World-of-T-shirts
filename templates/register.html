@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Registro de clientes | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <section class="auth-shell">
+    <div class="auth-branding">
+      <p class="eyebrow">Alta de clientes</p>
+      <h1>Crea una cuenta con validacion reforzada</h1>
+      <p class="lead compact">El registro captura datos basicos del cliente y aplica validaciones de formato, seguridad de contrasena y control de acceso.</p>
+
+      <div class="auth-feature-list">
+        <div class="metric-tile">
+          <strong>Requisitos de seguridad</strong>
+          <span>Caracteres minimos con mayuscula, minuscula, numero y simbolos especiales.</span>
+        </div>
+        <div class="metric-tile">
+          <strong>5</strong>
+          <span>Intentos maximos antes de bloqueo temporal de la cuenta.</span>
+        </div>
+      </div>
+
+      <div class="auth-benefits">
+      </div>
+    </div>
+
+    <section class="auth-card">
+      <div class="section-head auth-head">
+        <div>
+          <p class="eyebrow">Registro</p>
+          <h2>Crear cuenta cliente</h2>
+        </div>
+        <a href="{{ url_for('login') }}" class="auth-small-link">Ya tienes cuenta? Inicia sesion</a>
+      </div>
+
+      <form method="post" class="stack">
+        <div class="form-grid">
+          <label class="field-group">
+            <span class="field-hint">Nombre completo</span>
+            <input name="name" placeholder="Nombre completo" value="{{ form_data.get('name', '') }}" required>
+          </label>
+          <label class="field-group">
+            <span class="field-hint">Telefono</span>
+            <input name="phone" placeholder="Numero celular" inputmode="numeric" value="{{ form_data.get('phone', '') }}" required>
+          </label>
+          <label class="field-group full">
+            <span class="field-hint">Correo electronico</span>
+            <input name="email" type="email" placeholder="correo@ejemplo.com" value="{{ form_data.get('email', '') }}" required>
+          </label>
+          <label class="field-group">
+            <span class="field-hint">Contrasena</span>
+            <input name="password" type="password" placeholder="Crea una contrasena segura" required>
+          </label>
+          <label class="field-group">
+            <span class="field-hint">Confirmar contrasena</span>
+            <input name="confirm_password" type="password" placeholder="Repite tu contrasena" required>
+          </label>
+        </div>
+
+        <div class="auth-policy">
+          <p>La contrasena debe tener al menos 8 caracteres, una mayuscula, una minuscula, un numero y un simbolo.</p>
+        </div>
+
+        <label class="check-row">
+          <input name="accepted_terms" type="checkbox" required>
+          <span>Acepto el aviso de privacidad y los terminos de uso de la plataforma.</span>
+        </label>
+
+        {% if auth_error %}
+        <p class="status-message auth-alert">{{ auth_error }}</p>
+        {% endif %}
+        {% if auth_info %}
+        <p class="status-message auth-info">{{ auth_info }}</p>
+        {% endif %}
+
+        <button class="button primary auth-submit" type="submit">Crear cuenta nueva</button>
+      </form>
+    </section>
+  </section>
+</main>
+{% endblock %}

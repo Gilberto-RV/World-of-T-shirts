@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
+  <title id="title">World of T-Shirts</title>
+  <desc id="desc">Monochrome World of T-Shirts logo with globe icon.</desc>
+  <rect width="900" height="280" fill="none"/>
+  <g fill="#111111">
+    <text x="450" y="86" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="38" letter-spacing="16">WORLD OF</text>
+    <path d="M226 122c79-12 157-18 232-18h-1c8-22 30-38 56-38s48 16 56 38c75 0 153 6 232 18-79 4-156 6-230 5v2h-116v-2c-74 1-151-1-229-5Z"/>
+    <path d="M456 111c2-26 25-47 57-47s55 21 57 47h-114Zm15-7h28c1-12 4-23 8-31-18 3-32 15-36 31Zm38 0h31c-2-18-8-31-16-31s-14 13-15 31Zm41 0h28c-4-16-18-28-36-31 5 8 7 19 8 31Z" fill="#f7f7f7"/>
+    <text x="450" y="238" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="134" letter-spacing="-7">T-SHIRTS</text>
+  </g>
+</svg>

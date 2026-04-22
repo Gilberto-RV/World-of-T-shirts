@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Carrito | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Carrito</p>
+      <h1>Revisa tus productos antes de continuar.</h1>
+      <p class="lead compact">Aqui solo van los productos. El envio y el pago se revisan despues, en pasos separados.</p>
+    </div>
+  </div>
+
+  <div class="checkout-grid" id="cart-app">
+    <section class="form-card">
+      <div class="summary-head">
+        <h2>Productos</h2>
+        <button class="button tiny" type="button" id="clear-cart">Vaciar carrito</button>
+      </div>
+      <div id="checkout-cart-items" class="stack compact"></div>
+      <p id="checkout-message" class="status-message"></p>
+    </section>
+
+    <aside class="summary-card">
+      <h2>Resumen</h2>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd data-subtotal>$0 MXN</dd></div>
+        <div><dt>Envio estimado</dt><dd data-shipping>$0 MXN</dd></div>
+        <div class="total-line"><dt>Total estimado</dt><dd data-total>$0 MXN</dd></div>
+      </dl>
+      <button class="button primary full-width" type="button" id="continue-checkout" data-login-required="{{ 'true' if not current_user else 'false' }}" data-next="{{ url_for('checkout_continuar') }}">Continuar compra</button>
+      <a class="button ghost full-width" href="{{ url_for('catalogo_completo') }}">Seguir comprando</a>
+      <p class="mini-note">Para comprar necesitas iniciar sesion. Despues confirmas envio, pago y revisas el pedido final.</p>
+    </aside>
+  </div>
+</main>
+{% endblock %}

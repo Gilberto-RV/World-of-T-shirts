@@ -1,0 +1,74 @@
+﻿{% extends "base.html" %}
+{% block title %}Admin | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section" id="admin-app">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Admin SCM</p>
+      <h1>Panel operativo conectado con Odoo</h1>
+      <p class="lead compact">Ventas, inventario, pedidos recientes y sincronizacion ERP desde un solo lugar.</p>
+    </div>
+  </div>
+
+  <section id="admin-metrics" class="metrics-grid"></section>
+
+  <section class="split-grid section-gap">
+    <article class="form-card">
+      <h2>Integracion Odoo</h2>
+      <p id="odoo-status-message" class="status-message">{{ odoo_status.message }}</p>
+      <div id="odoo-status-details" class="mini-note">
+        <p>Configurado: <strong data-odoo-field="configured">{{ 'si' if odoo_status.configured else 'no' }}</strong></p>
+        <p>Autenticacion: <strong data-odoo-field="authenticated">{{ 'ok' if odoo_status.authenticated else 'pendiente' }}</strong></p>
+        <p>Version: <strong data-odoo-field="server_version">{{ odoo_status.server_version or 'sin version' }}</strong></p>
+        <p>Ultimo error: <strong data-odoo-field="last_error">{{ odoo_status.last_error or 'ninguno' }}</strong></p>
+      </div>
+      <div class="auth-policy">
+        <p>Para usarlo necesitas tener Odoo levantado, configurar `ODOO_URL`, `ODOO_DB`, `ODOO_USERNAME` y `ODOO_PASSWORD` en `.env`. En `ODOO_PASSWORD` puedes usar la API key del usuario de integracion. Los productos deben tener SKU compatible con `default_code` en Odoo.</p>
+      </div>
+      <button class="button ghost" type="button" id="odoo-test-connection">Probar conexion Odoo</button>
+      <form id="odoo-sync-form" class="stack">
+        <label>
+          <input type="checkbox" name="prune_missing">
+          Eliminar en Mongo productos Odoo que ya no existan en el ERP
+        </label>
+        <button class="button primary" type="submit">Sincronizar productos desde Odoo</button>
+        <p id="odoo-sync-result" class="status-message"></p>
+      </form>
+    </article>
+    <article class="form-card">
+      <h2>Top ventas y analisis ABC</h2>
+      <div id="top-sellers" class="stack compact"></div>
+      <div id="abc-summary" class="stack compact"></div>
+    </article>
+  </section>
+
+  <section class="split-grid section-gap">
+    <article class="form-card">
+      <h2>Actualizar estado de pedido</h2>
+      <form id="admin-status-form" class="stack">
+        <input name="order_number" placeholder="Folio del pedido" required>
+        <select name="status" required>
+          <option value="Pedido recibido">Pedido recibido</option>
+          <option value="Produccion bajo demanda">Produccion bajo demanda</option>
+          <option value="Preparacion de pedido">Preparacion de pedido</option>
+          <option value="Empaquetado">Empaquetado</option>
+          <option value="Enviado">Enviado</option>
+          <option value="Entregado">Entregado</option>
+        </select>
+        <textarea name="note" rows="3" placeholder="Nota del movimiento"></textarea>
+        <button class="button primary" type="submit">Actualizar pedido</button>
+        <p id="admin-status-message" class="status-message"></p>
+      </form>
+    </article>
+    <article class="form-card">
+      <h2>Stock critico</h2>
+      <div id="low-stock" class="stack compact"></div>
+    </article>
+    <article class="form-card">
+      <h2>Pedidos recientes</h2>
+      <div id="recent-orders" class="stack compact"></div>
+    </article>
+  </section>
+</main>
+{% endblock %}
+

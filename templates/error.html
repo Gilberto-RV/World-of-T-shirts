@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section">
+  <section class="form-card">
+    <p class="eyebrow">Ups</p>
+    <h1>{{ title }}</h1>
+    <p class="lead compact">{{ message }}</p>
+    <div class="button-row">
+      <a class="button primary" href="{{ url_for('catalogo_completo') }}">Ir al catalogo</a>
+      <a class="button ghost" href="{{ url_for('checkout') }}">Ver carrito</a>
+      {% if current_user %}
+      <a class="button ghost" href="{{ url_for('perfil') }}">Mi perfil</a>
+      {% else %}
+      <a class="button ghost" href="{{ url_for('login') }}">Iniciar sesion</a>
+      {% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Pago | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Paso 2 de 3</p>
+      <h1>Elige como pagar.</h1>
+      <p class="lead compact">La pasarela es demo para el proyecto. Solo guardamos una vista general del metodo, nunca la tarjeta completa.</p>
+    </div>
+  </div>
+
+  <div class="checkout-grid">
+    <section class="form-card">
+      {% if edit_mode %}
+      <form method="post" class="stack">
+        <div class="form-block">
+          <h2>Metodo de pago</h2>
+          <div class="form-grid">
+            <select name="payment_method" required>
+              <option value="card_demo" {% if profile.payment_method == 'card_demo' %}selected{% endif %}>Tarjeta bancaria demo</option>
+              <option value="transfer_demo" {% if profile.payment_method == 'transfer_demo' %}selected{% endif %}>Transferencia demo</option>
+              <option value="cash_demo" {% if profile.payment_method == 'cash_demo' %}selected{% endif %}>Pago contra entrega demo</option>
+            </select>
+            <input name="card_name" placeholder="Nombre en la tarjeta" value="{{ profile.payment_card_name or profile.name or '' }}">
+            <input name="card_number" inputmode="numeric" maxlength="19" placeholder="Numero de tarjeta demo">
+            <input name="card_expiry" placeholder="MM/AA" value="{{ profile.payment_expiry or '' }}">
+            <input name="card_cvv" inputmode="numeric" maxlength="4" placeholder="CVV">
+          </div>
+        </div>
+        {% if payment_error %}
+        <p class="status-message auth-alert">{{ payment_error }}</p>
+        {% endif %}
+        <button class="button primary full-width" type="submit">Usar este metodo de pago</button>
+      </form>
+      {% else %}
+      <div class="stack">
+        <h2>Metodo guardado</h2>
+        <div class="order-line">
+          <div>
+            <strong>{{ "Tarjeta bancaria demo" if profile.payment_method == "card_demo" else "Metodo demo" }}</strong>
+            <div>Terminacion {{ profile.payment_last4 }}</div>
+            <div>{{ profile.payment_card_name or profile.name }}</div>
+          </div>
+        </div>
+        <div class="button-row">
+          <a class="button primary" href="{{ url_for('checkout_revisar') }}">Continuar a revision</a>
+          <a class="button ghost" href="{{ url_for('checkout_pago', edit=1) }}">Modificar pago</a>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+
+    <aside class="summary-card">
+      <h2>Orden del checkout</h2>
+      <div class="stack compact">
+        <div class="order-line"><strong>1. Envio</strong><span>Listo</span></div>
+        <div class="order-line"><strong>2. Pago</strong><span>Actual</span></div>
+        <div class="order-line"><strong>3. Revisar</strong><span>Final</span></div>
+      </div>
+    </aside>
+  </div>
+</main>
+{% endblock %}

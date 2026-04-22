@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Logistica | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Logistica</p>
+      <h1>Centro de salida y seguimiento de pedidos</h1>
+      <p class="lead compact">Aqui se concentra lo urgente: pedidos listos para enviar, ordenes en produccion y avisos operativos.</p>
+    </div>
+  </div>
+
+  <section class="metrics-grid">
+    <article class="metric-tile"><span>Pedidos hoy</span><strong>{{ dashboard.metrics.orders_today }}</strong></article>
+    <article class="metric-tile"><span>Listos para preparar</span><strong>{{ dashboard.metrics.ready_to_ship }}</strong></article>
+    <article class="metric-tile"><span>En produccion</span><strong>{{ dashboard.metrics.in_production }}</strong></article>
+    <article class="metric-tile"><span>Enviados</span><strong>{{ dashboard.metrics.shipped }}</strong></article>
+  </section>
+
+  <section class="split-grid section-gap">
+    <article class="form-card">
+      <h2>Avisos urgentes</h2>
+      <div class="stack compact">
+        {% for alert in dashboard.alerts %}
+        <div class="order-line"><strong>{{ alert }}</strong></div>
+        {% endfor %}
+      </div>
+    </article>
+    <article class="form-card">
+      <h2>Pedidos listos para preparar</h2>
+      <div class="stack compact">
+        {% for order in dashboard.ready_to_ship %}
+        <div class="order-line">
+          <div><strong>{{ order.order_number }}</strong><div>{{ order.customer.name }}</div></div>
+          <span>{{ order.ship_eta }}</span>
+        </div>
+        {% else %}
+        <div class="order-line"><span>Sin pedidos listos en este momento.</span></div>
+        {% endfor %}
+      </div>
+    </article>
+  </section>
+
+  <section class="form-card">
+    <h2>Pedidos en produccion o seguimiento</h2>
+    <div class="stack compact">
+      {% for order in dashboard.in_production %}
+      <div class="order-line">
+        <div><strong>{{ order.order_number }}</strong><div>{{ order.customer.name }} - {{ order.strategy }}</div></div>
+        <span>{{ order.status }}</span>
+      </div>
+      {% else %}
+      <div class="order-line"><span>Sin pedidos en produccion.</span></div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Inventario | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Inventario</p>
+      <h1>Control de stock y materia prima</h1>
+      <p class="lead compact">El inventario se actualiza con cada compra y aqui se ven alertas de reabasto, SKUs criticos y panorama por categoria.</p>
+    </div>
+  </div>
+
+  <section class="metrics-grid">
+    <article class="metric-tile"><span>SKUs activos</span><strong>{{ dashboard.metrics.total_skus }}</strong></article>
+    <article class="metric-tile"><span>Stock critico</span><strong>{{ dashboard.metrics.low_stock }}</strong></article>
+    <article class="metric-tile"><span>Catalogo bajo pedido</span><strong>{{ dashboard.metrics.pull_products }}</strong></article>
+    <article class="metric-tile"><span>Valor de stock</span><strong>{{ dashboard.metrics.stock_value }}</strong></article>
+  </section>
+
+  <section class="split-grid section-gap">
+    <article class="form-card">
+      <h2>Avisos urgentes</h2>
+      <div class="stack compact">
+        {% for alert in dashboard.alerts %}
+        <div class="order-line"><strong>{{ alert }}</strong></div>
+        {% endfor %}
+      </div>
+    </article>
+    <article class="form-card">
+      <h2>Productos con stock critico</h2>
+      <div class="stack compact">
+        {% for product in dashboard.low_stock %}
+        <div class="order-line">
+          <div><strong>{{ product.name }}</strong><div>{{ product.category }}</div></div>
+          <span>{{ product.stock }} / {{ product.safety_stock }}</span>
+        </div>
+        {% else %}
+        <div class="order-line"><span>Sin productos criticos por ahora.</span></div>
+        {% endfor %}
+      </div>
+    </article>
+  </section>
+
+  <section class="form-card">
+    <h2>Resumen por categoria</h2>
+    <div class="stack compact">
+      {% for item in dashboard.category_totals %}
+      <div class="order-line">
+        <div><strong>{{ item.category }}</strong><div>{{ item.count }} producto(s)</div></div>
+        <span>{{ item.stock }} unidades</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

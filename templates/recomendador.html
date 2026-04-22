@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Recomendador de outfits | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Combina tu outfit</p>
+      <h1>Elige el mood y recibe 3 playeras que pueden funcionar.</h1>
+      <p class="lead compact">Sin IA externa: usamos estilo, color, ocasion y disponibilidad del catalogo guardado en MongoDB.</p>
+    </div>
+  </div>
+
+  <section class="recommendation-grid" id="outfit-recommender">
+    <form class="form-card stack" id="outfit-form">
+      <h2>Tu conjunto</h2>
+      <div class="form-grid">
+        <label class="field-group">
+          <span class="field-hint">Estilo</span>
+          <select name="style">
+            <option value="casual">Casual</option>
+            <option value="urbano">Urbano</option>
+            <option value="minimal">Minimal</option>
+            <option value="anime">Anime</option>
+            <option value="vintage">Vintage</option>
+            <option value="deportivo">Deportivo</option>
+          </select>
+        </label>
+        <label class="field-group">
+          <span class="field-hint">Color dominante</span>
+          <select name="color">
+            <option value="negro">Negro</option>
+            <option value="blanco">Blanco</option>
+            <option value="azul">Azul</option>
+            <option value="gris">Gris</option>
+            <option value="verde">Verde</option>
+            <option value="rojo">Rojo</option>
+            <option value="rosa">Rosa</option>
+            <option value="beige">Beige</option>
+          </select>
+        </label>
+        <label class="field-group">
+          <span class="field-hint">Ocasion</span>
+          <select name="occasion">
+            <option value="diario">Diario</option>
+            <option value="salida">Salida</option>
+            <option value="regalo">Regalo</option>
+            <option value="evento">Evento</option>
+            <option value="gym">Gym</option>
+          </select>
+        </label>
+        <label class="field-group">
+          <span class="field-hint">Intencion</span>
+          <select name="vibe">
+            <option value="discreta">Discreta</option>
+            <option value="llamativa">Llamativa</option>
+            <option value="personalizada">Personalizada</option>
+          </select>
+        </label>
+      </div>
+      <label class="field-group">
+        <span class="field-hint">Describe el outfit</span>
+        <textarea name="description" rows="4" placeholder="Ej. pantalon cargo negro, tenis blancos y chamarra verde"></textarea>
+      </label>
+      <button class="button primary full-width" type="submit">Recomendar 3 playeras</button>
+      <p id="outfit-message" class="status-message"></p>
+    </form>
+
+    <aside class="summary-card recommender-help">
+      <h2>Como decide</h2>
+      <div class="stack compact">
+        <div class="order-line">
+          <strong>Estilo</strong>
+          <span>categoria y nombre</span>
+        </div>
+        <div class="order-line">
+          <strong>Color</strong>
+          <span>complementos simples</span>
+        </div>
+        <div class="order-line">
+          <strong>Uso</strong>
+          <span>stock o bajo pedido</span>
+        </div>
+      </div>
+      <p class="mini-note">El recomendador no reemplaza a Odoo ni cambia inventario. Solo lee el catalogo de MongoDB.</p>
+    </aside>
+  </section>
+
+  <section class="section-gap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Resultados</p>
+        <h2>Tres opciones para probar</h2>
+      </div>
+    </div>
+    <div id="outfit-results" class="cards-grid"></div>
+  </section>
+</main>
+{% endblock %}

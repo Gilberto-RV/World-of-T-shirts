@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+{% block title %}Inicio | World of T-Shirts{% endblock %}
+{% block description %}Playeras listas para envio y disenos personalizados bajo pedido.{% endblock %}
+{% block content %}
+<main>
+  <section class="hero storefront-hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <p class="eyebrow">Nueva coleccion disponible</p>
+        <h1>Playeras para estrenar hoy o personalizar a tu estilo.</h1>
+        <p class="lead">Elige entre modelos listos para envio inmediato o crea una playera bajo pedido con tu propia imagen. Comodidad, personalidad y seguimiento claro desde el carrito hasta la entrega.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="{{ url_for('catalogo_completo') }}">Comprar ahora</a>
+          <a class="button ghost" href="{{ url_for('personaliza') }}">Disenar una playera</a>
+        </div>
+        <div class="trust-strip">
+          <span>Envio inmediato en stock</span>
+          <span>Personalizadas bajo pedido</span>
+          <span>Seguimiento desde tu perfil</span>
+        </div>
+      </div>
+      <div class="hero-showcase reveal delay-1">
+        {% for product in push_products[:2] %}
+        <article class="showcase-card">
+          <img src="{{ product.image }}" alt="{{ product.name }}">
+          <div>
+            <span class="badge push">Envio inmediato</span>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.price_label }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-marquee" aria-label="Estilos populares">
+    <div class="marquee-track">
+      <span>Anime</span><span>Minimal</span><span>Vintage</span><span>Gatos</span><span>Frases</span><span>Oversize</span><span>DTF</span><span>Basicas</span>
+      <span>Anime</span><span>Minimal</span><span>Vintage</span><span>Gatos</span><span>Frases</span><span>Oversize</span><span>DTF</span><span>Basicas</span>
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Compra por estilo</p>
+        <h2>Encuentra una playera para cada plan.</h2>
+      </div>
+      <a class="text-link" href="{{ url_for('catalogo_completo') }}">Ver todo el catalogo</a>
+    </div>
+    <div class="feature-grid stagger-grid">
+      <a class="info-card shop-card" href="{{ url_for('catalogo_completo', categoria='Playeras lisas') }}">
+        <h3>Basicos que combinan con todo</h3>
+        <p>Playeras lisas para uso diario, outfits casuales y capas faciles de combinar.</p>
+      </a>
+      <a class="info-card shop-card" href="{{ url_for('catalogo_completo', categoria='Anime') }}">
+        <h3>Disenos con personalidad</h3>
+        <p>Modelos para destacar sin complicarte: anime, frases, gatos, vintage y mas.</p>
+      </a>
+      <a class="info-card shop-card" href="{{ url_for('personaliza') }}">
+        <h3>Tu imagen en una playera</h3>
+        <p>Sube una referencia, elige tela, zona de impresion y revisa el precio estimado.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Favoritas de stock</p>
+        <h2>Listas para agregar al carrito.</h2>
+      </div>
+    </div>
+    <div class="cards-grid stagger-grid">
+      {% for product in push_products %}
+      <article class="product-card">
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+        <div class="card-body">
+          <div class="card-top">
+            <span class="badge push">Envio inmediato</span>
+            <span class="stock-label">Stock {{ product.stock }}</span>
+          </div>
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div class="product-meta">
+            <strong>{{ product.price_label }}</strong>
+            <span>{{ product.tagline }}</span>
+          </div>
+          <label class="field-label">Talla</label>
+          <select data-size-select>
+            {% for size in product.sizes %}
+            <option value="{{ size }}">{{ size }}</option>
+            {% endfor %}
+          </select>
+          <button class="button primary" data-add-cart data-product-id="{{ product.id }}" data-product-name="{{ product.name }}" data-product-price="{{ product.price }}">Agregar al carrito</button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="editorial-grid">
+      <article class="editorial-panel">
+        <p class="eyebrow">Hechas para usarse seguido</p>
+        <h2>Suaves, faciles de combinar y con disenos que no se sienten genericos.</h2>
+        <p>Busca una playera limpia para diario, algo con personalidad para salir o una pieza personalizada para regalar. La idea es que encuentres rapido una opcion que se sienta tuya.</p>
+        <a class="button ghost" href="{{ url_for('catalogo_completo') }}">Explorar estilos</a>
+      </article>
+      <div class="lookbook-stack">
+        {% for product in push_products[:3] %}
+        <article class="lookbook-item">
+          <img src="{{ product.image }}" alt="{{ product.name }}">
+          <div>
+            <strong>{{ product.name }}</strong>
+            <span>{{ product.tagline }}</span>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="promo-band animated-band">
+      <div>
+        <p class="eyebrow">Personaliza la tuya</p>
+        <h2>Prueba tu imagen sobre una playera antes de comprar.</h2>
+        <p>El configurador te ayuda a visualizar ubicacion, tela, color, talla y precio estimado para que el pedido llegue con instrucciones claras.</p>
+      </div>
+      <a class="button primary" href="{{ url_for('personaliza') }}">Abrir configurador</a>
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Bajo pedido</p>
+        <h2>Bases para crear algo unico.</h2>
+      </div>
+    </div>
+    <div class="cards-grid stagger-grid">
+      {% for product in pull_products %}
+      <article class="product-card">
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+        <div class="card-body">
+          <div class="card-top">
+            <span class="badge pull">Solo bajo pedido</span>
+            <span class="stock-label">{{ product.lead_time_days }} dia(s)</span>
+          </div>
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div class="product-meta">
+            <strong>{{ product.price_label }}</strong>
+            <span>{{ product.tagline }}</span>
+          </div>
+          <a class="button ghost" href="{{ url_for('personaliza') }}">Personalizar</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Comprar es simple</p>
+        <h2>Del catalogo a tu puerta en pocos pasos.</h2>
+      </div>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card">
+        <span>1</span>
+        <h3>Elige tu playera</h3>
+        <p>Compra una lista para envio o entra al configurador para crear una personalizada.</p>
+      </article>
+      <article class="step-card">
+        <span>2</span>
+        <h3>Confirma tu compra</h3>
+        <p>Revisa carrito, direccion, pago demo y resumen final antes de crear el pedido.</p>
+      </article>
+      <article class="step-card">
+        <span>3</span>
+        <h3>Sigue el pedido</h3>
+        <p>Consulta estado, historial, cancelacion o ayuda desde tu perfil sin escribir folios.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Comentarios</p>
+        <h2>Clientes que ya encontraron su favorita.</h2>
+      </div>
+    </div>
+    <div class="reviews-grid stagger-grid">
+      <article class="review-card">
+        <div class="stars">*****</div>
+        <p>La playera llego rapido y la tela se siente suave. La negra queda bien para salir o para diario.</p>
+        <div>
+          <strong>Mariana G.</strong>
+          <span>Compra verificada</span>
+        </div>
+      </article>
+      <article class="review-card">
+        <div class="stars">*****</div>
+        <p>Use el configurador para una imagen de mi equipo. Me gusto ver el precio antes de mandarla al carrito.</p>
+        <div>
+          <strong>Diego R.</strong>
+          <span>Personalizada bajo pedido</span>
+        </div>
+      </article>
+      <article class="review-card">
+        <div class="stars">****</div>
+        <p>El seguimiento desde el perfil ayuda mucho. No tuve que estar buscando el folio en mensajes.</p>
+        <div>
+          <strong>Valeria M.</strong>
+          <span>Pedido con seguimiento</span>
+        </div>
+      </article>
+      <article class="review-card">
+        <div class="stars">*****</div>
+        <p>Compre una lisa y una personalizada. La separacion entre envio inmediato y bajo pedido queda clara.</p>
+        <div>
+          <strong>Alan P.</strong>
+          <span>Compra mixta</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="feature-grid">
+      <article class="info-card">
+        <h3>Compra sin vueltas</h3>
+        <p>Agrega al carrito, inicia sesion y confirma envio, pago y pedido final por pasos.</p>
+      </article>
+      <article class="info-card">
+        <h3>Seguimiento en tu cuenta</h3>
+        <p>Consulta pedidos en curso, historial, cancelaciones y ayuda desde tu perfil.</p>
+      </article>
+      <article class="info-card">
+        <h3>Opciones para cada necesidad</h3>
+        <p>Stock inmediato para compras rapidas y bajo pedido para ideas mas personales.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="faq-grid">
+      <div>
+        <p class="eyebrow">Dudas rapidas</p>
+        <h2>Antes de agregar al carrito.</h2>
+      </div>
+      <div class="stack compact">
+        <details class="faq-item" open>
+          <summary>Que significa envio inmediato?</summary>
+          <p>Son productos con stock disponible. Puedes agregarlos al carrito y avanzar al checkout.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como funcionan las personalizadas?</summary>
+          <p>Subes una imagen, eliges tela, talla, color y zona de impresion. El precio se estima antes de agregar al carrito.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Puedo cancelar un pedido?</summary>
+          <p>Si todavia no fue enviado, puedes cancelarlo desde tu historial de pedidos en el perfil.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="final-cta">
+      <p class="eyebrow">Listo para estrenar</p>
+      <h2>Encuentra una playera para hoy o disena una que no tenga nadie mas.</h2>
+      <div class="button-row">
+        <a class="button primary" href="{{ url_for('catalogo_completo') }}">Ver catalogo</a>
+        <a class="button ghost" href="{{ url_for('personaliza') }}">Crear personalizada</a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

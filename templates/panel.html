@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Panel interno | World of T-Shirts{% endblock %}
+{% block content %}
+<main class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Operacion interna</p>
+      <h1>Panel para administracion, logistica e inventario.</h1>
+      <p class="lead compact">Las herramientas internas viven separadas de la tienda para que el cliente vea una experiencia limpia y el equipo vea solo lo que necesita operar.</p>
+    </div>
+  </div>
+
+  <section class="feature-grid section-gap">
+    {% if current_user.role == 'admin' %}
+    <article class="info-card">
+      <span class="badge push">Admin</span>
+      <h3>Ventas, Odoo y analitica</h3>
+      <p>Revisa pedidos, top ventas, ABC, stock critico y sincronizacion de productos con Odoo.</p>
+      <a class="button primary full-width" href="{{ url_for('admin') }}">Abrir administracion</a>
+    </article>
+    {% endif %}
+
+    {% if current_user.role in ['admin', 'logistica'] %}
+    <article class="info-card">
+      <span class="badge push">Logistica</span>
+      <h3>Salida y seguimiento</h3>
+      <p>Consulta pedidos listos, ordenes en produccion, alertas y estados de envio.</p>
+      <a class="button ghost full-width" href="{{ url_for('logistica') }}">Abrir logistica</a>
+    </article>
+    {% endif %}
+
+    {% if current_user.role in ['admin', 'inventario'] %}
+    <article class="info-card">
+      <span class="badge push">Inventario</span>
+      <h3>Stock y materia prima</h3>
+      <p>Revisa SKUs activos, productos bajo pedido, stock critico y valor de inventario.</p>
+      <a class="button ghost full-width" href="{{ url_for('inventario') }}">Abrir inventario</a>
+    </article>
+    {% endif %}
+  </section>
+
+  {% if current_user.role == 'admin' %}
+  <section class="form-card">
+    <h2>Estado de Odoo</h2>
+    <p class="status-message">{{ odoo_status.message }}</p>
+    <div class="mini-note">
+      <p>Configurado: <strong>{{ 'si' if odoo_status.configured else 'no' }}</strong></p>
+      <p>Autenticacion: <strong>{{ 'ok' if odoo_status.authenticated else 'pendiente' }}</strong></p>
+      <p>Version: <strong>{{ odoo_status.server_version or 'sin version' }}</strong></p>
+      <p>Ultimo error: <strong>{{ odoo_status.last_error or 'ninguno' }}</strong></p>
+      <p>Configura `ODOO_URL`, `ODOO_DB`, `ODOO_USERNAME` y `ODOO_PASSWORD` en `.env`; `ODOO_PASSWORD` puede ser la API key del usuario de integracion.</p>
+    </div>
+  </section>
+  {% endif %}
+</main>
+{% endblock %}
