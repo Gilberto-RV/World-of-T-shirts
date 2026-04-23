@@ -1,0 +1,391 @@
+Introducción
+El comercio electrónico se ha vuelto parte del día a día de millones de personas. Lo que antes era una opción más, hoy es el canal principal para muchos consumidores que buscan comodidad, variedad y buenos precios. En este contexto nace World of T-Shirts, un proyecto que busca ofrecer playeras personalizadas a través de una plataforma digital que sea fácil de usar, segura y que realmente entienda lo que el cliente quiere.
+Este documento reúne los elementos más importantes del proyecto. Vamos a explicar cuál es el modelo de negocio que elegimos, qué tipo de comercio electrónico manejamos, todo el tema legal que debemos cumplir, cómo diseñamos la base de datos y cómo funciona el sistema de registro y autenticación de los clientes.
+
+Modelos de Negocios
+Un modelo de negocio es básicamente la forma en que una empresa decide ganar dinero. Define quiénes son sus clientes, cómo les va a vender y qué valor les va a ofrecer. En el mundo digital esto es especialmente importante porque las reglas del juego cambian un poco: no hay un local físico, la competencia está a un clic de distancia y la confianza del cliente se construye de manera distinta.
+Los principales modelos de negocio electrónico incluyen:
+•	Business to Consumer (B2C): Relación directa entre la empresa y el consumidor final.
+•	Business to Business (B2B): Transacciones comerciales entre empresas.
+•	Consumer to Consumer (C2C): Intercambio de productos o servicios entre consumidores a través de plataformas intermediarias.
+•	Consumer to Business (C2B): Los consumidores ofrecen productos o servicios a las empresas.
+
+El modelo de negocio adoptado para World of T-Shirts es Business to Consumer (B2C), ya que establece una relación directa entre la plataforma y el comprador final. Esta estructura permite comercializar playeras a través de una tienda en línea sin intermediarios, lo que facilita el control total del catálogo, la experiencia de usuario y los procesos administrativos involucrados.
+
+El modelo B2C resulta ideal para este proyecto por las siguientes razones estratégicas:
+•	Relación directa con el consumidor, optimizando la interacción entre el cliente y la plataforma.
+•	Experiencia personalizada mediante filtros, recomendaciones y galerías visuales.
+•	Facilidad para aplicar estrategias de marketing digital.
+•	Estructura altamente escalable para nuevos modelos y colecciones.
+•	Optimización del proceso comercial desde la navegación hasta la entrega.
+
+Tipos de Negocios
+Los negocios electrónicos se clasifican según la función que desempeñan dentro del entorno digital. De acuerdo con esta clasificación, se identifican los siguientes tipos:
+•	Tiendas electrónicas: Plataformas que permiten la comercialización directa de productos o servicios a través de Internet, integrando catálogo, carrito de compras y procesamiento de pagos en un solo entorno.
+•	Subastas electrónicas: Sitios donde los productos se venden al mejor postor mediante pujas dinámicas entre compradores, estableciendo el precio final en función de la oferta y la demanda en tiempo real.
+•	Centros comerciales electrónicos: Agrupaciones de múltiples tiendas electrónicas bajo una misma plataforma o dominio, ofreciendo una experiencia de compra unificada con diversos vendedores.
+•	Escaparate de marketing: Sitios web enfocados principalmente en la promoción y difusión de productos, servicios o marcas, sin necesariamente habilitar transacciones comerciales directas en línea.
+•	Comunidades virtuales: Espacios digitales donde usuarios con intereses comunes interactúan, comparten información, generan contenido y establecen relaciones, pudiendo integrar funcionalidades comerciales.
+•	Licitaciones electrónicas: Plataformas que facilitan procesos de concurso o subasta inversa, donde los proveedores compiten ofreciendo sus mejores condiciones para obtener un contrato o proyecto.
+•	Proveedores de servicios en la cadena de valor: Empresas que ofrecen servicios especializados para apoyar las operaciones de otros negocios electrónicos, tales como logística, procesamiento de pagos, alojamiento web o seguridad.
+•	Integradores de la cadena de valor: Plataformas que coordinan y sincronizan los flujos de información, materiales y recursos entre los diferentes participantes de una cadena de suministro.
+•	Plataformas de colaboración: Entornos digitales diseñados para facilitar el trabajo conjunto entre equipos, socios comerciales o comunidades, mediante herramientas de comunicación, gestión de proyectos y compartición de recursos.
+
+El tipo de negocio electrónico que corresponde a World of T-Shirts es el de Tienda Electrónica, ya que la plataforma permite la comercialización directa de playeras personalizadas a través de Internet, integrando en un solo entorno el catálogo de productos, el carrito de compras, el procesamiento de pagos y el seguimiento de pedidos.
+Esta clasificación se justifica por las siguientes características presentes en el proyecto:
+•	Catálogo de productos: La plataforma exhibe playeras organizadas por categorías (stock inmediato, bajo pedido y personalizados), con información detallada de cada artículo, imágenes ilustrativas y guía de tallas visible.
+•	Carrito de compras: El sistema cuenta con un carrito persistente en el navegador que conserva los artículos seleccionados por el usuario, permitiendo revisar cantidades, tallas, colores y personalizaciones antes de proceder al pago.
+•	Procesamiento de pagos:  Checkout que integra pasarelas para Visa, Mastercard y PayPal, simulando el flujo completo de una transacción comercial real.
+•	Seguimiento de pedidos: Los usuarios pueden consultar el estado de sus pedidos desde su cuenta, visualizando el historial de estados, fechas estimadas de entrega y detalles específicos de cada producto adquirido.
+•	Panel administrativo: La tienda cuenta con un panel unificado en /admin que permite gestionar pedidos, inventario, usuarios y métricas comerciales, completando el ciclo operativo de una tienda electrónica funcional.
+
+Aspectos Legales
+Cualquier negocio que opere en línea en México tiene que cumplir con ciertas reglas y no es opcional. World of T-Shirts maneja datos personales, realiza transacciones y ofrece productos al público, así que debemos asegurarnos de que todo esté en orden.
+
+Protección de Datos Personales
+La protección de datos personales es el conjunto de medidas legales, técnicas y administrativas destinadas a garantizar la privacidad, confidencialidad y seguridad de la información que los usuarios comparten con una organización.
+Para World of T-Shirts, la protección de datos personales es fundamental, ya que la plataforma recopila y trata información sensible de sus clientes, incluyendo nombre, correo electrónico, número de teléfono, dirección de envío, historial de pedidos, preferencias de personalización y datos de pago en modo demostración.
+La importancia de implementar medidas de protección de datos en el proyecto radica en:
+•	Garantizar la confianza de los clientes al momento de compartir su información personal.
+•	Cumplir con las disposiciones legales aplicables en territorio mexicano.
+•	Prevenir accesos no autorizados, filtraciones o usos indebidos de la información.
+•	Fortalecer la reputación y credibilidad de la marca en el entorno digital.
+
+Aplicación en el proyecto:
+•	Se implementa un Aviso de Privacidad accesible desde el sitio web.
+•	Las contraseñas se almacenan con hash seguro mediante Werkzeug/PBKDF2.
+•	Se aplica bloqueo temporal tras 5 intentos fallidos de inicio de sesión.
+•	Se utilizan cookies de sesión con atributos HttpOnly y SameSite.
+•	Se implementan cabeceras de seguridad: Content-Security-Policy, X-Frame-Options y Referrer-Policy.
+•	El acceso administrativo está restringido por roles (administrador y usuario común).
+
+Elementos Clave Dentro de la Protección de Datos
+Aviso de Privacidad
+El Aviso de Privacidad de World of T-Shirts establece los términos y condiciones bajo los cuales se tratan los datos personales de los usuarios. Los elementos que lo conforman son:
+•	Responsable: World of T-Shirts, S. de R.L. de C.V., con domicilio en Apizaco, Tlaxcala.
+•	Datos recabados: Nombre, correo electrónico, teléfono, dirección de envío, historial de pedidos, preferencias de personalización (color, talla, texto, imagen), datos de pago (método, nombre, expiración, últimos cuatro dígitos), reseñas publicadas y datos técnicos de seguridad.
+•	Finalidades primarias: Crear y administrar cuentas, autenticar sesiones, procesar pedidos, guardar preferencias de perfil, gestionar prendas personalizadas, publicar reseñas y atender solicitudes de soporte.
+•	Finalidades secundarias: Mejorar el catálogo y la experiencia de compra, analizar internamente productos e inventario, mostrar reseñas dentro del sitio.
+•	Transferencias: MongoDB (almacenamiento de datos), proveedores logísticos (entrega de productos), proveedores de impresión (fabricación de prendas personalizadas), autoridades competentes (requerimientos legales).
+•	Derechos ARCO: El titular puede solicitar Acceso, Rectificación, Cancelación u Oposición al tratamiento de sus datos, escribiendo a privacidad@worldoftshirts.mx.
+•	Procedimiento ARCO: La solicitud debe incluir nombre completo, correo asociado a la cuenta, derecho que desea ejercer, descripción clara de la solicitud e identificación oficial vigente. Plazo máximo de respuesta: 20 días hábiles.
+
+Medidas de Seguridad Técnicas y Administrativas
+Uso de equipos de protección personal (EPP) adecuado para evitar accidentes
+Para las operaciones de World of T-Shirts, el personal involucrado en el manejo del inventario físico y la operación de la máquina de impresión DTF (Direct to Film) utiliza el siguiente equipo de protección personal básico:
+•	Guantes de nitrilo: Para la manipulación de tintas de impresión y productos químicos de limpieza utilizados en el mantenimiento de la máquina DTF, evitando el contacto directo con la piel.
+•	Cubre bocas: Para prevenir la inhalación de partículas de polvo textil durante el manejo de playeras en el área de almacenamiento y empaque.
+•	Vestimenta adecuada: Uso de ropa de trabajo cerrada para evitar el contacto de la piel con superficies calientes durante el proceso de termofijado de la impresión.
+
+Cumplimiento de normas locales e internacionales para garantizar la seguridad de los trabajadores y la correcta instalación de sistemas electrónicos
+World of T-Shirts opera bajo un esquema de cumplimiento normativo básico pero riguroso, acorde a la escala del proyecto:
+•	NOM-001-SEDE: La instalación eléctrica que alimenta la máquina de impresión DTF y los equipos de cómputo cumple con las especificaciones técnicas para instalaciones eléctricas en edificios, garantizando conexiones seguras, cableado adecuado y protecciones contra sobrecargas.
+•	NOM-019-STPS: Se aplican los principios de esta norma en cuanto a la constitución y funcionamiento de la comisión de seguridad e higiene, aunque de manera simplificada dada la cantidad reducida de personal involucrado.
+•	Estándares del fabricante de la máquina DTF: La instalación, operación y mantenimiento de la máquina de impresión se realiza siguiendo estrictamente las especificaciones y recomendaciones del fabricante, lo que garantiza su funcionamiento seguro y prolonga su vida útil.
+•	Reglamento de construcción local: El espacio destinado al almacenamiento de inventario y operación de la máquina cumple con las disposiciones municipales en materia de uso de suelo, ventilación y medidas básicas de protección civil.
+
+Capacitación continua del personal sobre procedimientos de emergencia y uso seguro de equipo eléctrico
+El personal involucrado en las operaciones de World of T-Shirts recibe capacitación básica enfocada en los riesgos específicos de las actividades que realiza:
+•	Uso seguro de la máquina DTF: Todo operador recibe una inducción inicial sobre el funcionamiento correcto de la máquina, identificación de puntos de calor, procedimiento de apagado de emergencia y limpieza segura de componentes.
+•	Manejo de equipo eléctrico: Se instruye al personal sobre la correcta conexión y desconexión de equipos, identificación de cables dañados, y la importancia de no sobrecargar contactos eléctricos.
+•	Procedimientos de emergencia: El personal conoce la ubicación del extintor (clase ABC) y el botiquín de primeros auxilios, así como los números de contacto de emergencia y las rutas de evacuación del espacio de trabajo.
+•	Reforzamiento periódico: Se realizan recordatorios trimestrales sobre las buenas prácticas de seguridad, aprovechando reuniones operativas breves.
+ 
+Consentimiento expreso
+El consentimiento expreso del titular de los datos personales se obtiene a través de los siguientes 4 mecanismos en World of T-Shirts:
+1.	Al momento del registro: El usuario debe marcar una casilla de verificación donde manifiesta que ha leído y acepta el Aviso de Privacidad y los Términos y Condiciones del sitio.
+2.	Para finalidades secundarias: Durante el registro, el usuario puede optar voluntariamente por aceptar o rechazar el tratamiento de sus datos para fines de mercadotecnia, recomendaciones personalizadas y envío de promociones.
+3.	Para la publicación de reseñas: Al publicar una reseña o testimonio, el usuario otorga su consentimiento para que su nombre y comentario sean visibles públicamente en el sitio.
+4.	Revocación del consentimiento: El usuario puede revocar en cualquier momento el consentimiento otorgado para finalidades secundarias, enviando una solicitud al correo privacidad@worldoftshirts.mx.
+
+Legislación de Protección al Consumidor
+El proyecto World of T-Shirts se rige por la Ley Federal de Protección al Consumidor (LFPC) y la normatividad emitida por la Procuraduría Federal del Consumidor (PROFECO) en materia de comercio electrónico.
+Justificación y aplicación en el proyecto:
+•	Información clara y veraz: La plataforma muestra precios en pesos mexicanos, características detalladas de cada producto, tallas disponibles, tiempos de entrega estimados y políticas de cancelación y devolución visibles.
+•	Términos y Condiciones: El sitio cuenta con un apartado de Términos y Condiciones accesible para todos los usuarios, donde se establecen claramente los derechos y obligaciones de las partes.
+•	Confirmación de transacciones: Al finalizar una compra, el sistema envía automáticamente un correo de confirmación con los detalles del pedido.
+•	Políticas de devolución: Se establecen plazos y condiciones claras para devoluciones, diferenciando entre productos de stock y productos personalizados.
+•	Publicidad veraz: Las imágenes y descripciones de los productos son ilustrativas y se indica que pueden presentar ligeras variaciones respecto al producto final.
+
+Ley de Servicios de la Sociedad de la Información (LSSI)
+La Ley 34/2002 de Servicios de la Sociedad de la Información y de Comercio Electrónico, conocida como LSSI, es una normativa española que regula las actividades realizadas a través de medios electrónicos y establece las obligaciones de los prestadores de servicios en línea, incluyendo sitios web de comercio electrónico.
+World of T-Shirts es un proyecto desarrollado y operado desde México, por lo que su operación se rige principalmente por la legislación mexicana, particularmente por el Código de Comercio y la Ley Federal de Protección al Consumidor. La LSSI no es de aplicación directa para el proyecto en su estado actual.
+Sin embargo, en un contexto de comercio electrónico global, cualquier tienda en línea que eventualmente dirija sus servicios a consumidores ubicados en España o en otros países de la Unión Europea debe considerar el cumplimiento de esta normativa. Si World of T-Shirts expandiera sus operaciones al mercado europeo, estaría obligado a observar las disposiciones de la LSSI.
+
+Obligaciones principales de la LSSI
+A continuación, se presentan los 5 aspectos más relevantes que la LSSI exige a los sitios de comercio electrónico:
+1.	Información general del prestador: El sitio web debe mostrar de forma clara y accesible los datos identificativos de la empresa, incluyendo nombre o razón social, domicilio y datos de contacto.
+2.	Transparencia en precios: Antes de finalizar la compra, el cliente debe conocer el precio total del producto, especificando si incluye impuestos y los costos de envío aplicables.
+3.	Información precontractual: El usuario debe tener acceso a los términos y condiciones de la contratación antes de confirmar su pedido.
+4.	Confirmación de la transacción: Una vez completada la compra, el vendedor debe enviar al cliente un acuse de recibo o confirmación del pedido realizado.
+5.	Comunicaciones comerciales: Los correos electrónicos con fines promocionales deben identificar claramente su naturaleza comercial e incluir un mecanismo sencillo para que el usuario pueda darse de baja.
+
+Cumplimiento actual de World of T-Shirts
+Aunque la LSSI no es de aplicación obligatoria para el proyecto, el sitio web de World of T-Shirts ya incorpora varias de estas buenas prácticas:
+•	El Aviso Legal y los Términos y Condiciones están disponibles de forma permanente para los usuarios.
+•	Los precios de los productos se muestran en pesos mexicanos y durante el checkout se presenta un resumen detallado del pedido.
+•	El sistema envía automáticamente un correo de confirmación con los detalles de la compra realizada.
+•	Las comunicaciones promocionales, cuando se implementen, incluirán la opción de cancelar la suscripción.
+
+Riesgos Emergentes
+Los riesgos emergentes son aquellas amenazas o vulnerabilidades nuevas o en evolución que pueden afectar la operación, seguridad o continuidad de un negocio electrónico. Para World of T-Shirts, se han identificado los siguientes riesgos emergentes relevantes para su operación actual y futura:
+
+1. Ciberataques a plataformas de comercio electrónico
+Las tiendas en línea son objetivos frecuentes de ataques informáticos como intentos de acceso no autorizado, robo de credenciales o explotación de vulnerabilidades en el software.
+
+Aplicación al proyecto: World of T-Shirts maneja una base de datos de usuarios con información personal como nombres, correos electrónicos, teléfonos y direcciones de envío. Un acceso no autorizado a esta información podría comprometer la privacidad de los clientes y la reputación del negocio.
+Medidas implementadas:
+•	Contraseñas almacenadas con hash seguro mediante Werkzeug/PBKDF2.
+•	Bloqueo temporal de cuenta tras 5 intentos fallidos de inicio de sesión.
+•	Cookies de sesión con atributos HttpOnly y SameSite.
+•	Cabeceras de seguridad: Content-Security-Policy, X-Frame-Options y Referrer-Policy.
+•	Control de acceso basado en roles (administrador y usuario común).
+
+2. Fraudes en transacciones electrónicas
+El comercio electrónico está expuesto a fraudes con tarjetas de crédito, contracargos no justificados y uso de identidades falsas para realizar compras.
+Aplicación al proyecto: Aunque actualmente el checkout de World of T-Shirts opera en modo demostración y no se realizan cobros reales, en una futura implementación productiva con pasarelas de pago reales este riesgo se volvería relevante.
+Medidas previstas:
+•	Integración con pasarelas de pago certificadas bajo el estándar PCI DSS.
+•	Validación de datos de tarjeta directamente en las plataformas de pago, sin almacenamiento de información sensible en los servidores del proyecto.
+•	Registro y auditoría de todas las transacciones realizadas.
+
+3. Vulnerabilidades en la cadena de suministro digital
+Los negocios electrónicos dependen de múltiples proveedores tecnológicos: servicios de alojamiento, bases de datos en la nube, pasarelas de pago y proveedores logísticos. Una falla en cualquiera de estos eslabones puede interrumpir la operación.
+Aplicación al proyecto: World of T-Shirts utiliza MongoDB como base de datos principal. Si el servicio de base de datos presentara una interrupción, la tienda no podría mostrar el catálogo de productos, procesar pedidos ni autenticar usuarios.
+Medidas implementadas:
+•	La integración de Odoo en el sistema falla, la tienda sigue funcionando con MongoDB como base principal.
+•	El carrito de compras tiene persistencia local en el navegador, lo que permite al usuario conservar sus productos seleccionados incluso si hay interrupciones temporales del servidor.
+•	Respaldo periódico de la información almacenada en la base de datos.
+
+4. Robo de propiedad intelectual y falsificación de productos
+Los diseños de playeras, logotipos y contenido visual publicados en una tienda en línea pueden ser copiados, reproducidos o utilizados sin autorización por terceros.
+Aplicación al proyecto: World of T-Shirts ofrece playeras con diseños propios y permite la personalización mediante imágenes subidas por los usuarios. Existe el riesgo de que los diseños originales sean copiados por competidores o que usuarios suban imágenes protegidas por derechos de autor para su impresión.
+Medidas implementadas:
+•	Los Términos y Condiciones del sitio establecen que la tienda puede rechazar personalizaciones que incluyan contenido ilegal, ofensivo o que infrinja derechos de terceros.
+•	Se recomienda al equipo realizar el registro de la marca y logotipo ante el Instituto Mexicano de la Propiedad Industrial (IMPI) para contar con protección legal en caso de uso no autorizado.
+
+5. Suplantación de identidad (phishing)
+Los clientes de tiendas en línea pueden ser víctimas de correos electrónicos o sitios web falsos que imitan la apariencia de la tienda legítima para robar sus credenciales de acceso o información de pago.
+Aplicación al proyecto: Al ser una tienda en crecimiento, los clientes de World of T-Shirts podrían recibir comunicaciones fraudulentas haciéndose pasar por la marca.
+Medidas implementadas:
+•	Uso de un dominio oficial (worldoftshirts.mx) para todas las comunicaciones.
+•	Correos electrónicos de contacto claramente definidos en el Centro Legal del sitio (hola@worldoftshirts.mx, privacidad@worldoftshirts.mx).
+•	El sitio utiliza HTTPS con certificado SSL para garantizar que la conexión entre el navegador del cliente y el servidor es segura y legítima.
+
+Marco Jurídico
+El marco jurídico que regula la operación de World of T-Shirts está constituido por las siguientes disposiciones legales vigentes en los Estados Unidos Mexicanos:
+Ordenamiento	Aplicación en el proyecto
+Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)	Regula el tratamiento de datos personales de clientes y usuarios. Obliga a contar con un Aviso de Privacidad y establecer mecanismos para el ejercicio de derechos ARCO.
+Ley Federal de Protección al Consumidor (LFPC)	Establece los derechos de los consumidores en transacciones comerciales, incluyendo comercio electrónico. Obliga a proporcionar información clara sobre productos, precios y políticas de devolución.
+Código de Comercio	Regula los contratos electrónicos y mensajes de datos, otorgando validez jurídica a las transacciones realizadas en línea.
+Código Fiscal de la Federación	Obliga a la emisión de Comprobantes Fiscales Digitales por Internet (CFDI) por las ventas realizadas.
+Ley Federal de Protección a la Propiedad Industrial	Protege la marca, logotipo, diseños gráficos y demás activos de propiedad industrial del proyecto.
+Ley Federal del Derecho de Autor	Protege las fotografías, contenido multimedia, código fuente y demás obras originales creadas para el proyecto.
+
+Marcas y Nombres Comerciales
+World of T-Shirts es el nombre comercial bajo el cual opera la plataforma de comercio electrónico. La protección de este nombre, así como del logotipo y los diseños gráficos asociados, es fundamental para distinguir los productos y servicios de la marca frente a competidores en el mercado, evitar la confusión de los consumidores respecto al origen de los productos, prevenir el uso no autorizado de la identidad de la marca por parte de terceros, y construir y proteger el valor comercial y la reputación de la marca en el entorno digital.
+
+El proyecto contempla las siguientes acciones en materia de propiedad industrial:
+1.	Realizar una búsqueda de antecedentes marcarios ante el Instituto Mexicano de la Propiedad Industrial (IMPI) para verificar la disponibilidad del nombre "World of T-Shirts" y su logotipo.
+2.	Solicitar el registro de la marca ante el IMPI, cubriendo las clases correspondientes:
+o	Clase 25: Productos textiles, específicamente playeras y prendas de vestir.
+o	Clase 35: Servicios de comercio electrónico y venta al por menor en línea.
+3.	Incluir los símbolos de marca registrada (®) o marca en trámite (™) según corresponda al estatus del registro, en todas las comunicaciones oficiales y materiales promocionales.
+4.	Establecer políticas internas para el uso adecuado de la marca en redes sociales, materiales promocionales y comunicaciones oficiales.
+
+Tratados Internacionales
+Aunque World of T-Shirts es un proyecto desarrollado y operado desde México, el comercio electrónico tiene un alcance global por naturaleza. Los tratados internacionales establecen estándares y protecciones que trascienden fronteras y que pueden ser relevantes para el proyecto en los siguientes escenarios: protección de diseños y contenido digital, comercio electrónico transfronterizo si se vende a clientes en otros países, y uso de tecnologías o plataformas de terceros ubicados en el extranjero.
+
+Tratados relevantes para el proyecto
+Tratado	Relevancia para World of T-Shirts
+T-MEC (Tratado entre México, Estados Unidos y Canadá)	Incluye un capítulo específico sobre comercio digital que prohíbe aranceles a productos digitales, protege la información personal y promueve la autenticación electrónica. Relevante si el proyecto expande operaciones a Estados Unidos o Canadá.
+Convenio de Berna para la Protección de las Obras Literarias y Artísticas	Establece la protección internacional de los derechos de autor. Aplica a las fotografías, diseños gráficos, código fuente y contenido multimedia original creado para el proyecto.
+Tratado de la OMPI sobre Derecho de Autor (WCT)	Complementa el Convenio de Berna en el entorno digital. Protege los programas de computadora y las bases de datos, como el código desarrollado para la plataforma y la estructura de la base de datos MongoDB del proyecto.
+Convenio de París para la Protección de la Propiedad Industrial	Establece principios para la protección de marcas y diseños industriales a nivel internacional. Relevante si se busca proteger la marca World of T-Shirts en otros países.
+
+Aplicación práctica
+México es parte de todos estos tratados internacionales. Esto significa que las protecciones que otorgan están disponibles para World of T-Shirts aun sin realizar trámites adicionales en el extranjero. Por ejemplo, el contenido original del sitio web (imágenes, textos, código) está automáticamente protegido por derechos de autor en todos los países firmantes del Convenio de Berna.
+
+Vigilancia y Defensa Digital
+La vigilancia y defensa digital comprende el conjunto de acciones destinadas a monitorear, detectar y responder ante usos no autorizados de los activos digitales del negocio, así como a proteger la integridad y disponibilidad de la plataforma de comercio electrónico. Para World of T-Shirts, este aspecto es importante por el valor de sus diseños, la información de clientes que maneja y la necesidad de mantener la disponibilidad continua del sitio web.
+
+El proyecto implementa las siguientes medidas de monitoreo y defensa:
+•	Registro de intentos fallidos de inicio de sesión para detectar posibles ataques de fuerza bruta.
+•	Bloqueo temporal automático de cuentas tras 5 intentos fallidos consecutivos.
+•	Panel administrativo con pestaña de Seguridad que permite revisar las ligas locales de recuperación de contraseña y el outbox de carrito abandonado.
+Protección de propiedad intelectual digital
+Para la defensa de los diseños y contenido digital:
+•	Los Términos y Condiciones del sitio establecen claramente la titularidad de los derechos de propiedad intelectual sobre los diseños, imágenes y contenido del sitio.
+•	Se incluye una cláusula que permite rechazar personalizaciones que infrinjan derechos de terceros.
+•	Se recomienda utilizar marcas de agua en las imágenes de productos publicadas en el catálogo para dificultar su uso no autorizado.
+Disponibilidad y continuidad operativa
+•	El sistema está diseñado para seguir funcionando con MongoDB como base principal incluso si la integración opcional con Odoo no está disponible.
+•	El carrito de compras tiene persistencia local en el navegador del usuario, lo que permite conservar los productos seleccionados incluso ante interrupciones temporales.
+Acciones recomendadas a futuro
+•	Implementar un sistema de alertas automáticas ante actividades sospechosas en el panel administrativo.
+•	Realizar respaldos periódicos de la base de datos y del código fuente del proyecto.
+•	Establecer un procedimiento documentado de respuesta ante incidentes de seguridad.
+
+Requisitos y Textos Legales Obligatorios
+Los sitios web de comercio electrónico que operan en México están obligados por diversas disposiciones legales a incluir ciertos textos informativos accesibles para los usuarios. Estos textos legales no solo cumplen una función de transparencia, sino que también protegen al negocio frente a posibles reclamaciones y fortalecen la confianza del consumidor.
+
+Textos legales implementados en World of T-Shirts
+El proyecto cuenta con los siguientes textos legales, accesibles desde el Centro Legal del sitio web:
+Texto legal	Ubicación en el sitio	Contenido principal
+Aviso de Privacidad	Enlace en footer / Centro Legal	Identidad del responsable, datos recabados, finalidades del tratamiento, transferencias, derechos ARCO, medidas de seguridad.
+Términos y Condiciones	Enlace en footer / Centro Legal / Checkout	Reglas de uso del sitio, proceso de compra, precios, pagos, envíos, cancelaciones, devoluciones, limitación de responsabilidad, legislación aplicable.
+Aviso de Cookies	Banner emergente / Centro Legal	Tipos de cookies utilizadas, finalidades, duración, cookies de terceros, mecanismos para deshabilitarlas.
+
+Fundamento legal de cada texto
+Texto legal	Fundamento legal principal
+Aviso de Privacidad	Artículos 15 y 16 de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)
+Términos y Condiciones	Artículo 90 del Código de Comercio (comercio electrónico) y Ley Federal de Protección al Consumidor
+Aviso de Cookies	Recomendación del INAI para transparencia en el uso de tecnologías de rastreo, aunque no es obligatorio por ley específica en México
+
+Sanciones
+El incumplimiento de las disposiciones legales aplicables al comercio electrónico en México puede derivar en sanciones administrativas y económicas. Para World of T-Shirts, es importante conocer las posibles consecuencias legales de operar sin cumplir con la normatividad vigente, a fin de prevenirlas y mantener la operación del negocio dentro del marco legal.
+
+Principales sanciones aplicables según la legislación mexicana
+Autoridad	Ley	Infracción	Sanción aplicable
+INAI (Instituto Nacional de Transparencia, Acceso a la Información y Protección de Datos Personales)	LFPDPPP	No contar con Aviso de Privacidad, tratar datos sin consentimiento, no atender solicitudes ARCO	Multa de 100 a 320,000 Unidades de Medida y Actualización (UMA). En 2025 equivale aproximadamente de $11,300 a $36,160,000 MXN.
+PROFECO (Procuraduría Federal del Consumidor)	LFPC	Publicidad engañosa, no respetar precios, no informar términos y condiciones, no cumplir con devoluciones	Multa de $299.35 a $3,367,714.00 MXN. En casos graves, clausura del establecimiento o suspensión de la actividad comercial.
+SAT (Servicio de Administración Tributaria)	Código Fiscal de la Federación	No emitir CFDI, omitir ingresos en declaraciones, no presentar declaraciones	Multas desde $17,000 hasta $112,000 MXN por no emitir facturas electrrónicas. Recargos y actualizaciones sobre impuestos omitidos. Posible cancelación de sellos digitales.
+IMPI (Instituto Mexicano de la Propiedad Industrial)	Ley Federal de Protección a la Propiedad Industrial	Uso de marcas no registradas que infrinjan derechos de terceros	Multa de 250 a 250,000 UMAS (aproximadamente de $28,000 a $28,000,000 MXN). Retiro de productos del mercado.
+
+Situación actual del proyecto
+World of T-Shirts opera actualmente como un proyecto académico demostrativo. En este contexto, las transacciones son simuladas y no se realizan operaciones comerciales reales. Sin embargo, el proyecto ha sido diseñado considerando el cumplimiento normativo como si se tratara de una operación comercial real, lo que incluye:
+•	Aviso de Privacidad completo y accesible.
+•	Términos y Condiciones claros y visibles.
+•	Estructura preparada para la emisión de CFDI.
+•	Prácticas de seguridad alineadas con los estándares exigidos.
+
+Legislación Aplicable
+La legislación aplicable determina el conjunto de normas jurídicas que rigen la interpretación y ejecución de los contratos celebrados a través de una plataforma de comercio electrónico, así como la resolución de cualquier controversia que pudiera surgir entre el prestador del servicio y los usuarios.
+
+Legislación aplicable a World of T-Shirts
+Para World of T-Shirts es la correspondiente a los Estados Unidos Mexicanos, en virtud de los siguientes factores:
+•	El proyecto se desarrolla y opera desde territorio mexicano.
+•	El domicilio fiscal y operativo se ubica en Apizaco, Tlaxcala.
+•	Los servidores y la base de datos se gestionan desde México.
+•	El público objetivo principal son consumidores mexicanos.
+•	Los precios se muestran en pesos mexicanos.
+
+Cláusula de legislación y jurisdicción
+En los Términos y Condiciones del sitio se establece expresamente:
+"Los presentes Términos y Condiciones se rigen e interpretan de conformidad con las leyes de los Estados Unidos Mexicanos. Para la interpretación y cumplimiento de los presentes Términos, así como para la resolución de cualquier controversia derivada de los mismos, las partes se someten expresamente a la jurisdicción y competencia de los tribunales federales con residencia en la ciudad de Apizaco, Tlaxcala, renunciando expresamente a cualquier otro fuero que pudiera corresponderles por razón de su domicilio presente o futuro."
+
+Implicaciones prácticas
+La determinación de la legislación aplicable tiene las siguientes 4 implicaciones para el proyecto:
+1.	Todas las disposiciones legales mexicanas en materia de protección al consumidor, comercio electrónico y protección de datos personales son de observancia obligatoria.
+2.	En caso de controversia legal con un cliente, el asunto será resuelto por tribunales mexicanos, aplicando leyes mexicanas.
+3.	Los plazos de garantía, devolución y demás derechos del consumidor se rigen por lo establecido en la Ley Federal de Protección al Consumidor.
+4.	La facturación y obligaciones fiscales se rigen por el Código Fiscal de la Federación y las disposiciones del SAT.
+
+Excepción para operaciones internacionales
+En caso de que World of T-Shirts realice ventas a clientes ubicados fuera de México, podrían aplicarse adicionalmente las leyes del país de destino del consumidor, particularmente en materia de protección al consumidor. Este escenario se contempla como parte de una posible expansión futura y requeriría un análisis específico de las normativas aplicables en cada país.
+
+
+
+
+
+
+
+
+
+
+Diseño de Base de Datos
+El sistema de World of T-Shirts utiliza MongoDB como motor de base de datos principal. El modelo de datos está organizado en los siguientes módulos:
+
+Módulo de Usuarios y Seguridad
+Gestiona la información de clientes, autenticación y control de acceso. Incluye roles de usuario, credenciales con hash seguro, sesiones activas, tokens de recuperación de contraseña y bitácora de auditoría.
+
+Módulo de Catálogo e Inventario
+Administra el catálogo de productos organizado por categorías. Cada producto tiene variantes por talla y color, con SKU único, precio y control de inventario que incluye stock disponible, stock de seguridad y punto de reorden.
+
+Módulo de Carrito y Pedidos
+Controla el proceso de compra desde el carrito hasta la entrega. Incluye carritos persistentes, pedidos con número único, artículos comprados, personalizaciones de playeras, registro de pagos, envíos e historial de estados.
+
+Módulo de Cupones y Fidelización
+Define códigos promocionales y su asignación a clientes, con registro de uso y vigencia.
+
+Módulo de Integración Externa
+Vincula el sistema con Odoo para sincronización de productos y pedidos, con bitácora de eventos de sincronización.
+Clasificación ABC de Inventario
+Categoría	Estrategia	Tiempo de entrega
+Categoría A	Stock fijo disponible	2-5 días
+Categoría B	Stock fijo disponible	2-5 días
+Categoría C	Producción bajo pedido	7-12 días
+
+Panel Administrativo
+El panel en /admin muestra métricas comerciales: ingresos, pedidos, inventario, tasa de conversión, tráfico Push vs Pull, CPA, AOV, abandono de carrito, retención y rotación de inventario.
+Seguridad en Base de Datos
+•	Contraseñas con hash Werkzeug/PBKDF2
+•	Control de acceso por roles
+•	Registro de auditoría
+•	Tokens de recuperación con expiración
+ 
+
+Flujos de Registro y Autenticación
+Parte 1: Flujo de Registro e Inicio de Sesión con Credenciales
+Este flujo describe el proceso mediante el cual un usuario crea una cuenta en la plataforma y posteriormente accede utilizando sus credenciales, con la opción de reforzar la seguridad mediante autenticación en dos pasos.
+
+Registro de Usuario
+1.	El usuario ingresa correo electrónico, teléfono y contraseña en el formulario de registro.
+2.	El sistema valida que el correo y teléfono no estén previamente registrados en la base de datos.
+3.	La contraseña se procesa con hash seguro (Argon2id/bcrypt) antes de su almacenamiento.
+4.	Se crea el usuario en la base de datos junto con sus credenciales.
+5.	Se registra el evento en la bitácora de auditoría.
+6.	El sistema ofrece al usuario la opción de configurar autenticación en dos pasos.
+
+Configuración de Autenticación en Dos Pasos
+1.	El usuario solicita activar 2FA desde su perfil.
+2.	El sistema genera un secreto TOTP y un código QR a través del servicio correspondiente.
+3.	El método 2FA se registra en la base de datos con estado pendiente de verificación.
+4.	El usuario escanea el QR con una aplicación autenticadora y verifica el código.
+
+
+Inicio de Sesión con Credenciales
+1.	El usuario ingresa correo electrónico y contraseña.
+2.	El sistema verifica las credenciales contra la base de datos y valida el hash.
+3.	Si el usuario tiene 2FA habilitado, se solicita el código TOTP.
+4.	El código TOTP se valida contra el servicio correspondiente.
+5.	Al autenticarse correctamente, se crea una sesión de usuario.
+6.	Se genera un token de actualización con hash seguro.
+7.	Se registra el evento en la bitácora de auditoría.
+8.	El sistema retorna un JWT de acceso y un token de actualización al frontend.
+ 
+
+
+
+
+
+Parte 2: Flujo de Inicio de Sesión con OAuth (Google/Apple)
+Este flujo describe el proceso mediante el cual un usuario accede a la plataforma utilizando una cuenta externa de Google o Apple, sin necesidad de crear credenciales específicas para el sitio.
+1.	El usuario selecciona la opción de continuar con Google o Apple en la interfaz.
+2.	El frontend redirige al usuario al proveedor OAuth para autorización.
+3.	El proveedor retorna un código de autorización al frontend.
+4.	El frontend envía el código al backend mediante la ruta de callback OAuth.
+5.	El backend intercambia el código por un token de acceso con el proveedor.
+6.	El backend solicita el perfil del usuario al proveedor, obteniendo el identificador externo y el correo electrónico verificado.
+7.	El sistema busca en la base de datos si existe una cuenta OAuth vinculada con ese identificador y proveedor.
+8.	Si la cuenta ya está vinculada, se recupera el usuario existente.
+9.	Si es la primera autenticación con ese proveedor, se crea un nuevo usuario en la base de datos y se vincula la cuenta OAuth.
+10.	Se crea una sesión de usuario y se genera un token de actualización con hash seguro.
+11.	El sistema retorna un JWT de acceso y un token de actualización al frontend.
+
+ 
+
+Comentarios Personales
+Alan Cervantes Barceinas
+El desarrollo de esta actividad me permitió comprender la importancia de integrar los aspectos legales dentro de un proyecto de comercio electrónico. La estructuración del Aviso de Privacidad y los Términos y Condiciones me ayudó a visualizar cómo operaría World of T-Shirts en un entorno real. Considero que este tipo de documentos son fundamentales para respaldar legalmente cualquier negocio digital.
+
+Meliza Lizet Oropeza Rodriguez
+Esta práctica me ayudó a entender la relevancia de la protección de datos personales en las plataformas digitales. La elaboración de los textos legales y el análisis de riesgos emergentes me dieron una perspectiva más clara sobre las responsabilidades que conlleva operar un e-commerce. Aprendí que la confianza del cliente se construye desde la transparencia y el cumplimiento normativo.
+Julio Cesar Ortiz Lopez
+El diseño de la base de datos y los flujos de autenticación me permitió aterrizar conceptos técnicos en un caso práctico real. Comprender cómo se estructuran las colecciones en MongoDB y cómo se gestionan las sesiones de usuario con JWT fue muy enriquecedor. Esta actividad refuerza la importancia de planear correctamente la arquitectura de datos antes de implementar cualquier sistema.
+
+Gilberto Reyes Vásquez
+Trabajar en los apartados de seguridad y autenticación me hizo valorar la complejidad que hay detrás de un simple inicio de sesión. La implementación de 2FA, OAuth y el manejo de tokens son elementos que marcan la diferencia entre un sistema vulnerable y uno robusto. Me llevo un aprendizaje significativo sobre buenas prácticas de seguridad en aplicaciones web.
+
+Luis Kevin Tamayo Gochez
+Esta actividad me permitió integrar los conocimientos adquiridos a lo largo del semestre en un solo documento estructurado. La combinación de aspectos legales, técnicos y operativos refleja lo que realmente implica desarrollar un proyecto de comercio electrónico funcional. Considero que World of T-Shirts tiene bases sólidas para escalar a una implementación real en el futuro.

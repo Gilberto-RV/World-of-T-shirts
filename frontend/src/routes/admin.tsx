@@ -10,6 +10,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { apiFetch } from "@/lib/api";
 import { labelStatus } from "@/lib/order-status";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from "recharts";
+import {
+  DollarSign, ShoppingCart, Users, HeartPulse, TrendingUp, Target, Receipt, AlertTriangle,
+  Truck, Package, Factory, CheckCircle2, BarChart3, Layers, ShieldCheck, Plug,
+  UserCheck, Ticket, Heart, Sparkles, ArrowRightCircle
+} from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
   component: () => (
@@ -255,97 +260,80 @@ function Admin() {
 
   return (
     <div className="space-y-10">
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8">
-        <StatCard label="Ingresos" value={dashboard?.metrics.total_revenue ?? "$0 MXN"} hint="Suma de pedidos" />
-        <StatCard label="Pedidos" value={String(dashboard?.metrics.total_orders ?? orders.length)} />
-        <StatCard label="Usuarios" value={String(users.length)} />
-        <StatCard label="Salud inventario" value={`${dashboard?.metrics.inventory_health ?? 0}%`} />
-        <StatCard label="Conversion" value={`${dashboard?.metrics.conversion_rate ?? 0}%`} />
-        <StatCard label="CPA" value={dashboard?.metrics.cpa ?? "$0 MXN"} hint="Estimado demo" />
-        <StatCard label="AOV" value={dashboard?.metrics.aov ?? "$0 MXN"} />
-        <StatCard label="Abandono" value={`${dashboard?.metrics.abandonment_rate ?? 0}%`} />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard label="Ingresos totales" value={dashboard?.metrics.total_revenue ?? "$0 MXN"} hint="Suma de pedidos confirmados" icon={DollarSign} variant="revenue" trend="up" />
+        <StatCard label="Pedidos" value={String(dashboard?.metrics.total_orders ?? orders.length)} hint="Total acumulado" icon={ShoppingCart} variant="orders" />
+        <StatCard label="Usuarios" value={String(users.length)} hint="Registrados en plataforma" icon={Users} variant="users" />
+        <StatCard label="Salud inventario" value={`${dashboard?.metrics.inventory_health ?? 0}%`} hint="Stock vs demanda" icon={HeartPulse} variant="health" />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard label="Tasa de conversión" value={`${dashboard?.metrics.conversion_rate ?? 0}%`} icon={TrendingUp} variant="success" />
+        <StatCard label="Costo por adquisición" value={dashboard?.metrics.cpa ?? "$0 MXN"} hint="Estimado demo" icon={Target} variant="info" />
+        <StatCard label="Ticket promedio" value={dashboard?.metrics.aov ?? "$0 MXN"} icon={Receipt} variant="orders" />
+        <StatCard label="Tasa de abandono" value={`${dashboard?.metrics.abandonment_rate ?? 0}%`} icon={AlertTriangle} variant="warning" trend="down" />
       </div>
 
       <Tabs defaultValue="overview" className="space-y-8">
-        <TabsList className="grid w-full grid-cols-2 rounded-none bg-secondary lg:grid-cols-8">
-          <TabsTrigger value="overview" className="rounded-none">Resumen</TabsTrigger>
-          <TabsTrigger value="orders" className="rounded-none">Pedidos</TabsTrigger>
-          <TabsTrigger value="logistics" className="rounded-none">Logistica</TabsTrigger>
-          <TabsTrigger value="inventory" className="rounded-none">Inventario</TabsTrigger>
-          <TabsTrigger value="crm" className="rounded-none">CRM</TabsTrigger>
-          <TabsTrigger value="users" className="rounded-none">Usuarios</TabsTrigger>
-          <TabsTrigger value="security" className="rounded-none">Seguridad</TabsTrigger>
-          <TabsTrigger value="odoo" className="rounded-none">Odoo</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-2 rounded-lg border border-border bg-secondary/60 p-1 lg:grid-cols-8">
+          <TabsTrigger value="overview" className="rounded-md data-[state=active]:bg-foreground data-[state=active]:text-background"><BarChart3 className="mr-1.5 h-3.5 w-3.5" />Resumen</TabsTrigger>
+          <TabsTrigger value="orders" className="rounded-md data-[state=active]:bg-foreground data-[state=active]:text-background"><ShoppingCart className="mr-1.5 h-3.5 w-3.5" />Pedidos</TabsTrigger>
+          <TabsTrigger value="logistics" className="rounded-md data-[state=active]:bg-foreground data-[state=active]:text-background"><Truck className="mr-1.5 h-3.5 w-3.5" />Logistica</TabsTrigger>
+          <TabsTrigger value="inventory" className="rounded-md data-[state=active]:bg-foreground data-[state=active]:text-background"><Layers className="mr-1.5 h-3.5 w-3.5" />Inventario</TabsTrigger>
+          <TabsTrigger value="crm" className="rounded-md data-[state=active]:bg-foreground data-[state=active]:text-background"><Heart className="mr-1.5 h-3.5 w-3.5" />CRM</TabsTrigger>
+          <TabsTrigger value="users" className="rounded-md data-[state=active]:bg-foreground data-[state=active]:text-background"><Users className="mr-1.5 h-3.5 w-3.5" />Usuarios</TabsTrigger>
+          <TabsTrigger value="security" className="rounded-md data-[state=active]:bg-foreground data-[state=active]:text-background"><ShieldCheck className="mr-1.5 h-3.5 w-3.5" />Seguridad</TabsTrigger>
+          <TabsTrigger value="odoo" className="rounded-md data-[state=active]:bg-foreground data-[state=active]:text-background"><Plug className="mr-1.5 h-3.5 w-3.5" />Odoo</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview">
           <div className="grid gap-8">
             <section className="grid gap-6 md:grid-cols-2">
-              <div className="border border-border p-6 flex flex-col items-center">
-                <h3 className="font-display text-xl mb-4 w-full text-left">Distribución de Tráfico</h3>
-                <div className="h-48 w-full">
+              <div className="rounded-lg border border-border bg-card p-6">
+                <h3 className="font-display text-lg text-muted-foreground">Distribución de Tráfico</h3>
+                <div className="mt-2 h-56 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                      <Pie
-                        data={[
-                          { name: "Push", value: dashboard?.traffic_mix.push ?? 0 },
-                          { name: "Pull", value: dashboard?.traffic_mix.pull ?? 0 }
-                        ]}
-                        dataKey="value"
-                        nameKey="name"
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={50}
-                        outerRadius={80}
-                        fill="#8884d8"
-                      >
-                        <Cell key="push" fill="#3b82f6" />
-                        <Cell key="pull" fill="#10b981" />
+                      <Pie data={[{ name: "En stock (Push)", value: dashboard?.traffic_mix.push ?? 0 }, { name: "Bajo pedido (Pull)", value: dashboard?.traffic_mix.pull ?? 0 }]} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={60} outerRadius={90} strokeWidth={2} stroke="hsl(var(--background))">
+                        <Cell key="push" fill="#a18072" />
+                        <Cell key="pull" fill="#c4a882" />
                       </Pie>
-                      <Tooltip />
-                      <Legend />
+                      <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px', color: 'hsl(var(--foreground))' }} />
+                      <Legend iconType="circle" wrapperStyle={{ fontSize: '12px' }} />
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
               </div>
-              <div className="grid gap-6 grid-rows-2">
-                <StatCard label="Retencion" value={`${dashboard?.metrics.retention_rate ?? 0}%`} />
-                <StatCard label="Rotacion inventario" value={String(dashboard?.metrics.inventory_turnover ?? 0)} />
+              <div className="grid gap-4 grid-rows-2">
+                <StatCard label="Retención de clientes" value={`${dashboard?.metrics.retention_rate ?? 0}%`} icon={UserCheck} variant="success" hint="Clientes que regresan" />
+                <StatCard label="Rotación de inventario" value={String(dashboard?.metrics.inventory_turnover ?? 0)} icon={ArrowRightCircle} variant="info" hint="Ciclos de rotación" />
               </div>
             </section>
-            <section className="border border-border p-6 mt-6">
-              <h3 className="font-display text-xl mb-4 text-left">Resumen de Métricas</h3>
-              <div className="h-64 w-full">
+            <section className="rounded-lg border border-border bg-card p-6">
+              <h3 className="font-display text-lg text-muted-foreground">Indicadores Clave (%)</h3>
+              <div className="mt-2 h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={[
-                      { name: 'Conversión', valor: dashboard?.metrics.conversion_rate ?? 0 },
-                      { name: 'Abandono', valor: dashboard?.metrics.abandonment_rate ?? 0 },
-                      { name: 'Salud Inv.', valor: dashboard?.metrics.inventory_health ?? 0 }
-                    ]}
-                    margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#333" />
-                    <XAxis dataKey="name" tick={{fill: '#888'}} />
-                    <YAxis tick={{fill: '#888'}} />
-                    <Tooltip contentStyle={{ backgroundColor: '#1f2937', border: 'none', color: '#fff' }} />
-                    <Bar dataKey="valor" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+                  <BarChart data={[{ name: 'Conversión', valor: dashboard?.metrics.conversion_rate ?? 0 }, { name: 'Abandono', valor: dashboard?.metrics.abandonment_rate ?? 0 }, { name: 'Salud Inv.', valor: dashboard?.metrics.inventory_health ?? 0 }, { name: 'Retención', valor: dashboard?.metrics.retention_rate ?? 0 }]} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                    <XAxis dataKey="name" tick={{fill: 'hsl(var(--muted-foreground))', fontSize: 12}} axisLine={false} tickLine={false} />
+                    <YAxis tick={{fill: 'hsl(var(--muted-foreground))', fontSize: 12}} axisLine={false} tickLine={false} />
+                    <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px', color: 'hsl(var(--foreground))' }} />
+                    <Bar dataKey="valor" radius={[6, 6, 0, 0]}>{[{ fill: '#a18072' }, { fill: '#c4a882' }, { fill: '#8b7d6b' }, { fill: '#b89e8a' }].map((entry, i) => <Cell key={i} fill={entry.fill} />)}</Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </section>
-            <div className="grid gap-8 lg:grid-cols-3 mt-8">
-            <section className="border border-border p-6 lg:col-span-2">
-              <h2 className="font-display text-2xl">Pedidos recientes</h2>
-              <OrdersTable orders={recent} onAdvance={advanceOrder} compact />
-            </section>
-            <section className="space-y-4 border border-border p-6">
-              <h2 className="font-display text-2xl">Alertas</h2>
-              <AlertList items={[...(logistics?.alerts ?? []), ...(inventory?.alerts ?? [])]} />
-              <div className="border-t border-border pt-4 text-sm text-muted-foreground">
-                Odoo: {odoo?.ok ? "conectado" : odoo?.message ?? odoo?.error ?? "sin conexion"}
-              </div>
-            </section>
+            <div className="grid gap-6 lg:grid-cols-3">
+              <section className="rounded-lg border border-border bg-card p-6 lg:col-span-2">
+                <h2 className="font-display text-xl">Pedidos recientes</h2>
+                <OrdersTable orders={recent} onAdvance={advanceOrder} compact />
+              </section>
+              <section className="space-y-4 rounded-lg border border-border bg-card p-6">
+                <h2 className="font-display text-xl">Alertas operativas</h2>
+                <AlertList items={[...(logistics?.alerts ?? []), ...(inventory?.alerts ?? [])]} />
+                <div className="flex items-center gap-2 border-t border-border pt-4 text-sm text-muted-foreground">
+                  <Plug className="h-4 w-4" /> Odoo: {odoo?.ok ? <span className="font-medium text-foreground">conectado</span> : <span>{odoo?.message ?? odoo?.error ?? "sin conexion"}</span>}
+                </div>
+              </section>
             </div>
           </div>
         </TabsContent>
@@ -364,11 +352,11 @@ function Admin() {
         <TabsContent value="logistics">
           <section className="space-y-8">
             <SectionHeader title="Operacion logistica" text="Seguimiento de pedidos por preparar, producir, enviar y entregar." />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              <StatCard label="Hoy" value={String(logistics?.metrics.orders_today ?? 0)} />
-              <StatCard label="Listos" value={String(logistics?.metrics.ready_to_ship ?? 0)} />
-              <StatCard label="Produccion" value={String(logistics?.metrics.in_production ?? 0)} />
-              <StatCard label="Enviados" value={String(logistics?.metrics.shipped ?? 0)} />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <StatCard label="Pedidos hoy" value={String(logistics?.metrics.orders_today ?? 0)} icon={ShoppingCart} variant="orders" />
+              <StatCard label="Listos para enviar" value={String(logistics?.metrics.ready_to_ship ?? 0)} icon={Package} variant="success" />
+              <StatCard label="En producción" value={String(logistics?.metrics.in_production ?? 0)} icon={Factory} variant="health" />
+              <StatCard label="Enviados" value={String(logistics?.metrics.shipped ?? 0)} icon={Truck} variant="info" />
             </div>
             <AlertList items={logistics?.alerts ?? []} />
             <OrdersTable orders={logistics?.recent_orders ?? orders.slice(0, 8)} onAdvance={advanceOrder} />
@@ -378,24 +366,29 @@ function Admin() {
         <TabsContent value="inventory">
           <section className="space-y-8">
             <SectionHeader title="Inventario" text="Edita stock actual, stock minimo y categoria sin salir del panel." />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              <StatCard label="SKUs" value={String(inventory?.metrics.total_skus ?? 0)} />
-              <StatCard label="Stock bajo" value={String(inventory?.metrics.low_stock ?? 0)} />
-              <StatCard label="Bajo pedido" value={String(inventory?.metrics.pull_products ?? 0)} />
-              <StatCard label="Valor estimado" value={inventory?.metrics.stock_value ?? "$0 MXN"} />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <StatCard label="Total SKUs" value={String(inventory?.metrics.total_skus ?? 0)} icon={Layers} variant="info" />
+              <StatCard label="Stock bajo" value={String(inventory?.metrics.low_stock ?? 0)} icon={AlertTriangle} variant="warning" />
+              <StatCard label="Bajo pedido" value={String(inventory?.metrics.pull_products ?? 0)} icon={Factory} variant="users" />
+              <StatCard label="Valor estimado" value={inventory?.metrics.stock_value ?? "$0 MXN"} icon={DollarSign} variant="revenue" />
             </div>
-            <div className="grid gap-6 md:grid-cols-3">
-              {(inventory?.abc_policies ?? []).map((policy) => (
-                <div key={policy.class_name} className="border border-border p-6">
-                  <div className="eyebrow text-muted-foreground">Clasificacion {policy.class_name}</div>
-                  <div className="mt-2 font-display text-2xl">{policy.label}</div>
-                  <div className="mt-3 text-sm text-muted-foreground">{policy.stock_model}</div>
-                  <div className="mt-1 text-sm text-muted-foreground">{policy.delivery_window}</div>
-                  <div className="mt-4 text-xs uppercase tracking-[0.2em] text-muted-foreground">{policy.count} SKU(s)</div>
-                </div>
-              ))}
+            <div className="grid gap-4 md:grid-cols-3">
+              {(inventory?.abc_policies ?? []).map((policy) => {
+                const abcColors: Record<string, string> = { A: "border-border bg-secondary/60", B: "border-border bg-secondary/40", C: "border-border bg-accent/20" };
+                return (
+                  <div key={policy.class_name} className={`rounded-lg border p-6 ${abcColors[policy.class_name] ?? "border-border bg-card"}`}>
+                    <div className="flex items-center justify-between">
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">Clase {policy.class_name}</div>
+                      <Badge variant="outline" className="rounded-md">{policy.count} SKUs</Badge>
+                    </div>
+                    <div className="mt-3 font-display text-2xl">{policy.label}</div>
+                    <div className="mt-3 text-sm text-muted-foreground">{policy.stock_model}</div>
+                    <div className="mt-1 text-sm text-muted-foreground">{policy.delivery_window}</div>
+                  </div>
+                );
+              })}
             </div>
-            <StatCard label="Rotacion de inventario" value={String(inventory?.metrics.inventory_turnover ?? 0)} hint="Relacion demo entre unidades vendidas y stock push" />
+            <StatCard label="Rotación de inventario" value={String(inventory?.metrics.inventory_turnover ?? 0)} hint="Relación entre unidades vendidas y stock push" icon={ArrowRightCircle} variant="info" />
             <AlertList items={inventory?.alerts ?? []} />
             <InventoryTable rows={inventory?.products ?? []} onSave={saveProduct} />
           </section>
@@ -407,12 +400,12 @@ function Admin() {
               title="CRM comercial"
               text="Centralizacion de clientes en Odoo, recuperacion de carrito, fidelizacion y lectura de preferencia Anime."
             />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-              <StatCard label="Clientes en Odoo" value={String(dashboard?.crm.odoo_synced_customers ?? 0)} />
-              <StatCard label="Carritos perdidos" value={String(dashboard?.crm.abandoned_cart_cases ?? 0)} />
-              <StatCard label="Cupones activos" value={String(dashboard?.crm.ready_coupons ?? 0)} />
-              <StatCard label="Recurrentes" value={String(dashboard?.crm.customers_with_loyalty ?? 0)} />
-              <StatCard label="Fans Anime" value={String(dashboard?.crm.anime_fans ?? 0)} />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <StatCard label="Clientes en Odoo" value={String(dashboard?.crm.odoo_synced_customers ?? 0)} icon={UserCheck} variant="success" />
+              <StatCard label="Carritos perdidos" value={String(dashboard?.crm.abandoned_cart_cases ?? 0)} icon={ShoppingCart} variant="warning" />
+              <StatCard label="Cupones activos" value={String(dashboard?.crm.ready_coupons ?? 0)} icon={Ticket} variant="revenue" />
+              <StatCard label="Recurrentes" value={String(dashboard?.crm.customers_with_loyalty ?? 0)} icon={Heart} variant="users" />
+              <StatCard label="Fans Anime" value={String(dashboard?.crm.anime_fans ?? 0)} icon={Sparkles} variant="info" />
             </div>
             <div className="grid gap-6 lg:grid-cols-2">
               <section className="border border-border p-6">
@@ -448,15 +441,15 @@ function Admin() {
 
         <TabsContent value="odoo">
           <section className="space-y-8">
-            <SectionHeader title="Integracion Odoo" text="Estado de conexion local y sincronizacion de productos." />
-            <div className="grid gap-6 lg:grid-cols-3">
-              <StatCard label="Estado" value={odoo?.ok ? "Conectado" : "Local"} hint={odoo?.message ?? odoo?.error} />
-              <StatCard label="URL" value={odoo?.url ?? "localhost"} />
-              <StatCard label="Base" value={odoo?.database ?? "-"} />
+            <SectionHeader title="Integración Odoo" text="Estado de conexión local y sincronización de productos." />
+            <div className="grid gap-4 lg:grid-cols-3">
+              <StatCard label="Estado" value={odoo?.ok ? "Conectado" : "Local"} hint={odoo?.message ?? odoo?.error} icon={Plug} variant={odoo?.ok ? "success" : "warning"} />
+              <StatCard label="URL" value={odoo?.url ?? "localhost"} icon={Plug} variant="info" />
+              <StatCard label="Base de datos" value={odoo?.database ?? "-"} icon={Layers} variant="default" />
             </div>
             <div className="flex flex-wrap gap-3">
-              <Button className="rounded-none" onClick={load}>Actualizar estado</Button>
-              <Button variant="outline" className="rounded-none" onClick={() => void syncOdooProducts()}>
+              <Button className="rounded-md" onClick={load}>Actualizar estado</Button>
+              <Button variant="outline" className="rounded-md" onClick={() => void syncOdooProducts()}>
                 Sincronizar productos
               </Button>
             </div>
@@ -478,30 +471,46 @@ function SectionHeader({ title, text }: { title: string; text: string }) {
 
 function AlertList({ items }: { items: string[] }) {
   if (!items.length) {
-    return <p className="text-sm text-muted-foreground">Sin alertas por ahora.</p>;
+    return (
+      <div className="flex items-center gap-2 rounded-lg border border-border bg-secondary/40 p-4 text-sm text-muted-foreground">
+        <CheckCircle2 className="h-4 w-4 shrink-0" /> Todo en orden. Sin alertas.
+      </div>
+    );
   }
   return (
-    <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+    <ul className="space-y-2">
       {items.map((item, index) => (
-        <li key={`${item}-${index}`}>{item}</li>
+        <li key={`${item}-${index}`} className="flex items-start gap-2 rounded-lg border border-border bg-accent/30 p-3 text-sm text-foreground">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+          <span>{item}</span>
+        </li>
       ))}
     </ul>
   );
 }
 
 function OrdersTable({ orders, onAdvance, compact = false }: { orders: OrderRow[]; onAdvance: (order: OrderRow) => void; compact?: boolean }) {
+  const statusColor: Record<string, string> = {
+    "pedido recibido": "border-border bg-secondary/50 text-foreground",
+    "produccion bajo demanda": "border-border bg-secondary/50 text-foreground",
+    "preparacion de pedido": "border-border bg-accent/40 text-foreground",
+    empaquetado: "border-border bg-accent/40 text-foreground",
+    enviado: "border-border bg-secondary/60 text-foreground",
+    entregado: "border-border bg-secondary/60 text-foreground",
+    cancelado: "border-border bg-muted text-muted-foreground",
+  };
   return (
-    <div className="mt-4 border border-border">
+    <div className="mt-4 overflow-hidden rounded-lg border border-border">
       <Table>
         <TableHeader>
-          <TableRow>
+          <TableRow className="bg-secondary/40">
             <TableHead>Pedido</TableHead>
             <TableHead>Cliente</TableHead>
             {!compact && <TableHead>Destino</TableHead>}
-            {!compact && <TableHead>Guia</TableHead>}
+            {!compact && <TableHead>Guía</TableHead>}
             <TableHead>Estatus</TableHead>
             <TableHead className="text-right">Total</TableHead>
-            <TableHead className="text-right">Accion</TableHead>
+            <TableHead className="text-right">Acción</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -513,7 +522,7 @@ function OrdersTable({ orders, onAdvance, compact = false }: { orders: OrderRow[
             </TableRow>
           )}
           {orders.map((order) => (
-            <TableRow key={order.order_number}>
+            <TableRow key={order.order_number} className="transition-colors hover:bg-secondary/30">
               <TableCell className="font-medium">
                 <Link to="/orders/$orderId" params={{ orderId: order.order_number }} className="hover:underline">
                   #{order.order_number}
@@ -527,13 +536,13 @@ function OrdersTable({ orders, onAdvance, compact = false }: { orders: OrderRow[
               )}
               {!compact && <TableCell className="font-mono text-xs">{order.tracking_code ?? "-"}</TableCell>}
               <TableCell>
-                <Badge variant="outline" className="rounded-none">
+                <Badge variant="outline" className={`rounded-md border ${statusColor[order.status.trim().toLowerCase()] ?? "border-border"}`}>
                   {labelStatus(order.status)}
                 </Badge>
               </TableCell>
-              <TableCell className="text-right">${Number(order.totals?.grand_total ?? 0).toFixed(0)}</TableCell>
+              <TableCell className="text-right font-medium">${Number(order.totals?.grand_total ?? 0).toFixed(0)}</TableCell>
               <TableCell className="text-right">
-                <Button size="sm" variant="outline" className="rounded-none" onClick={() => onAdvance(order)}>
+                <Button size="sm" variant="outline" className="rounded-md" onClick={() => onAdvance(order)}>
                   Avanzar
                 </Button>
               </TableCell>

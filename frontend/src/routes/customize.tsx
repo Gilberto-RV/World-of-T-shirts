@@ -91,15 +91,10 @@ function Customize() {
     }
     return options;
   }, [products, selectedBaseProduct]);
-  const availableSizes = useMemo(() => {
-    const fromProduct = selectedBaseProduct?.sizes?.filter((entry): entry is (typeof SIZES)[number] =>
-      SIZES.includes(entry as (typeof SIZES)[number]),
-    );
-    return fromProduct?.length ? fromProduct : ["M"];
-  }, [selectedBaseProduct]);
+  const availableSizes: (typeof SIZES)[number][] = ["CH", "M", "G", "XG"];
   const displayBaseSku = isPrimaryBase ? primaryColorProduct?.sku ?? CUSTOM_PRIMARY_BASE_SKU : selectedBaseProduct?.sku ?? "";
   const displayBaseName = isPrimaryBase
-    ? primaryColorProduct?.name ?? "Base DTF Blanca"
+    ? primaryColorProduct?.name ?? "Base Blanca"
     : selectedBaseProduct?.name ?? "Base personalizada";
 
   useEffect(() => {
